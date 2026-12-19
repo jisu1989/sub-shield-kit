@@ -20,3 +20,11 @@
 - 번들($15)과 상품 3호($9) 버튼은 각 Gumroad 링크가 직접 연결되어 있습니다.
 - `index.html` 상단·하단의 `EN` 링크와 `en.html` 상단·하단의 `한국어` 링크로 서로 이동할 수 있습니다.
 - 모든 서비스명·금액·수치는 가상의 더미 데이터입니다.
+
+## SEO · 공유 자산 (v1.4)
+
+- `robots.txt` — 전체 크롤링 허용 + `Sitemap: https://jisu1989.github.io/sub-shield-kit/sitemap.xml`
+- `sitemap.xml` — 한국어(`/`)·영어(`en.html`) 2개 URL, `hreflang` ko/en/x-default 상호 지정
+- `index.html`·`en.html` `<head>` — description·keywords·canonical·hreflang(ko/en/x-default), Open Graph(og:title·og:description·og:image·og:url 등), Twitter Card(summary_large_image), JSON-LD `Product`/`Offer` (SubShield Kit $9 · Cashflow & Goal Shield Kit $9 · Bundle $15)
+- `og-image.png`(한국어)·`og-image-en.png`(English) — 1200×630 Open Graph/Twitter 공유 이미지
+- 계산기(`#calc`) 바로 아래 `#after-calc` 전환 브리지 — 계산 결과를 월/연 금액으로 다시 보여주고 `$9` 단품·`$15` 올인원 번들 Gumroad 구매 버튼으로 연결
