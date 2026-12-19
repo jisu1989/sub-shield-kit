@@ -269,6 +269,77 @@
   }
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
+  /* ---------- free calculator ---------- */
+  .calc-band{
+    background:
+      radial-gradient(800px 400px at 100% 0%, rgba(15,118,110,.12), transparent 60%),
+      linear-gradient(180deg,#F0FDFA 0%, #FFFFFF 100%);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .calc-card{
+    display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch;
+    background:#fff;border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow-lg);padding:24px;
+  }
+  .calc-inputs{display:grid;gap:9px;align-content:start}
+  .calc-row{
+    display:grid;grid-template-columns:124px 1fr 142px;gap:10px;align-items:center;
+    padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:#F8FAFC;
+  }
+  .calc-cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--navy);white-space:nowrap;letter-spacing:-.01em}
+  .calc-cat .dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark);flex:none}
+  .calc-cat .dot svg{width:16px;height:16px}
+  .calc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .calc-chip{
+    font-family:inherit;font-size:12.5px;font-weight:700;color:#334155;
+    background:#fff;border:1px solid #CBD5E1;border-radius:999px;padding:4px 10px;cursor:pointer;
+    transition:background .12s ease, border-color .12s ease, color .12s ease;
+    font-variant-numeric:tabular-nums;line-height:1.3;
+  }
+  .calc-chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .calc-chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .calc-field{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #CBD5E1;border-radius:10px;padding:6px 10px}
+  .calc-field:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .calc-field input{
+    width:100%;min-width:0;border:0;outline:0;background:transparent;text-align:right;
+    font-family:inherit;font-size:16px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;padding:0;
+  }
+  .calc-field input::placeholder{color:#94A3B8;font-weight:700}
+  .calc-field input::-webkit-outer-spin-button,.calc-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .calc-field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .calc-field span{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .calc-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 0;flex-wrap:wrap}
+  .calc-hint{font-size:12.5px;color:var(--muted);margin:0}
+  .calc-reset{font-family:inherit;font-size:12.5px;font-weight:700;color:#475569;background:none;border:0;cursor:pointer;text-decoration:underline;padding:4px 2px;white-space:nowrap}
+  .calc-reset:hover{color:var(--teal-dark)}
+
+  .calc-result{
+    background:var(--navy);color:#E2E8F0;border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+  }
+  .calc-result::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(45,212,191,.28), transparent 70%);pointer-events:none;
+  }
+  .calc-result > *{position:relative;z-index:1}
+  .calc-result .r-label{font-size:12.5px;font-weight:700;color:#94A3B8;letter-spacing:.02em}
+  .calc-result .r-total{font-size:clamp(30px,3.4vw,42px);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.15;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+  .calc-result .r-total small{font-size:16px;font-weight:700;color:#CBD5E1;margin-left:4px}
+  .calc-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .calc-mini .cell{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.22);border-radius:12px;padding:10px 12px}
+  .calc-mini .cell .l{font-size:11.5px;font-weight:700;color:#94A3B8;margin-bottom:2px}
+  .calc-mini .cell .v{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .calc-mini .cell .v small{font-size:11px;font-weight:700;color:#94A3B8;margin-left:2px}
+  .calc-save{background:rgba(45,212,191,.12);border:1px solid rgba(94,234,212,.4);border-radius:14px;padding:11px 14px;margin-bottom:16px}
+  .calc-save .l{font-size:12px;font-weight:800;color:#5EEAD4;margin-bottom:2px}
+  .calc-save .v{font-size:24px;font-weight:900;color:#5EEAD4;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .calc-save .v small{font-size:12.5px;font-weight:700;color:#99F6E4;margin-left:4px}
+  .calc-save .sub{font-size:11.5px;color:#99F6E4;margin-top:2px;font-weight:600}
+  .calc-result .btn-primary{width:100%;padding:15px 16px;font-size:15px;border-radius:14px;background:#14B8A6;color:#042F2E;white-space:normal;line-height:1.35;margin-top:auto}
+  .calc-result .btn-primary:hover{background:#2DD4BF}
+  .calc-note{font-size:11.5px;color:#94A3B8;margin:10px 0 0;line-height:1.5}
+
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:36px}
     .grid-4{grid-template-columns:repeat(2,1fr)}
@@ -292,6 +363,16 @@
     html{scroll-behavior:auto}
     .btn{transition:none}
   }
+  @media (max-width:960px){
+    .calc-card{grid-template-columns:1fr;padding:18px}
+    .calc-result{padding:22px 18px}
+  }
+  @media (max-width:560px){
+    .calc-row{grid-template-columns:1fr;gap:8px;padding:10px}
+    .calc-field{width:100%}
+    .calc-mini{grid-template-columns:1fr}
+    .calc-result .r-total{font-size:32px}
+  }
 </style>
 </head>
 <body>
@@ -306,6 +387,7 @@
     </a>
     <ul class="nav-links">
       <li><a href="#problem">이런 고민</a></li>
+      <li><a href="#calc">무료 계산기</a></li>
       <li><a href="#features">구성</a></li>
       <li><a href="#how">사용법</a></li>
       <li><a href="#pricing">가격</a></li>
@@ -391,6 +473,110 @@
           <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M16.5 16.5l3 3"/></svg></div>
           <h3>해지했는데 계속 결제</h3>
           <p>해지했다고 생각했던 구독이 다음 달에도 찍혀 있을 때, 확인할 기록이 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FREE CALCULATOR (10초 숨은 구독료 계산기) ============ -->
+  <section class="calc-band" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">무료 도구 · 10초 계산</span>
+        <h2>내 구독료, 10초면<br>다 보입니다.</h2>
+        <p>카테고리 칩을 누르거나 월 구독료를 직접 입력해 보세요. 매달 새는 돈과 연간·3년 누적액, 절약 가능 추정액이 실시간으로 계산됩니다. 회원가입 없이 지금 바로 무료로 쓸 수 있어요.</p>
+      </div>
+      <div class="calc-card">
+        <div class="calc-inputs" id="calc-form" role="group" aria-label="카테고리별 월 구독료 입력">
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 21h8M12 18v3"/><path d="M10 9.5l4 2-4 2z"/></svg></span>OTT·영상</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-ott" data-fill="5500">5,500</button>
+              <button type="button" class="calc-chip" data-target="calc-ott" data-fill="9900">9,900</button>
+              <button type="button" class="calc-chip" data-target="calc-ott" data-fill="17000">17,000</button>
+            </div>
+            <div class="calc-field">
+              <input id="calc-ott" data-cat="ott" type="number" inputmode="numeric" min="0" max="100000000" step="100" placeholder="0" aria-label="OTT·영상 월 구독료">
+              <span>원/월</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>음악</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-music" data-fill="7900">7,900</button>
+              <button type="button" class="calc-chip" data-target="calc-music" data-fill="10900">10,900</button>
+            </div>
+            <div class="calc-field">
+              <input id="calc-music" data-cat="music" type="number" inputmode="numeric" min="0" max="100000000" step="100" placeholder="0" aria-label="음악 월 구독료">
+              <span>원/월</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 15.8l-1.8-4.6L5.5 9.4l4.7-1.8L12 3z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg></span>AI 툴</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-ai" data-fill="20000">20,000</button>
+              <button type="button" class="calc-chip" data-target="calc-ai" data-fill="40000">40,000</button>
+            </div>
+            <div class="calc-field">
+              <input id="calc-ai" data-cat="ai" type="number" inputmode="numeric" min="0" max="100000000" step="100" placeholder="0" aria-label="AI 툴 월 구독료">
+              <span>원/월</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg></span>쇼핑 멤버십</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-shop" data-fill="3900">3,900</button>
+              <button type="button" class="calc-chip" data-target="calc-shop" data-fill="7890">7,890</button>
+            </div>
+            <div class="calc-field">
+              <input id="calc-shop" data-cat="shop" type="number" inputmode="numeric" min="0" max="100000000" step="100" placeholder="0" aria-label="쇼핑 멤버십 월 구독료">
+              <span>원/월</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 01-.6-7.95A5.5 5.5 0 0117.2 9.4 4.3 4.3 0 0117 18H7z"/></svg></span>클라우드·앱</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-cloud" data-fill="1100">1,100</button>
+              <button type="button" class="calc-chip" data-target="calc-cloud" data-fill="3300">3,300</button>
+              <button type="button" class="calc-chip" data-target="calc-cloud" data-fill="9900">9,900</button>
+            </div>
+            <div class="calc-field">
+              <input id="calc-cloud" data-cat="cloud" type="number" inputmode="numeric" min="0" max="100000000" step="100" placeholder="0" aria-label="클라우드·앱 월 구독료">
+              <span>원/월</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>기타</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-etc" data-fill="10000">10,000</button>
+              <button type="button" class="calc-chip" data-target="calc-etc" data-fill="30000">30,000</button>
+            </div>
+            <div class="calc-field">
+              <input id="calc-etc" data-cat="etc" type="number" inputmode="numeric" min="0" max="100000000" step="100" placeholder="0" aria-label="기타 월 구독료">
+              <span>원/월</span>
+            </div>
+          </div>
+          <div class="calc-actions">
+            <p class="calc-hint">칩을 누르면 금액이 입력되고, 다시 누르면 지워집니다. 직접 입력도 가능해요.</p>
+            <button type="button" class="calc-reset" id="calc-reset">전체 지우기</button>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-totals" role="status" aria-live="polite">
+            <div class="r-label">월 총액</div>
+            <div class="r-total" id="calc-month">0<small>원/월</small></div>
+            <div class="calc-mini">
+              <div class="cell"><div class="l">연 환산액</div><div class="v" id="calc-year">0<small>원/년</small></div></div>
+              <div class="cell"><div class="l">3년 누적액</div><div class="v" id="calc-3y">0<small>원</small></div></div>
+            </div>
+            <div class="calc-save">
+              <div class="l">절약 가능 추정액 (월 총액의 30% 가정)</div>
+              <div class="v" id="calc-save-month">0<small>원/월</small></div>
+              <div class="sub" id="calc-save-year">연 0원 · 3년 0원</div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener" data-checkout>내 구독 D-Day·해지 알림까지 한 번에 관리하기 ($9)</a>
+          <p class="calc-note">※ 절약 가능 추정액은 월 총액의 30%를 안 쓰거나 중복된 구독으로 가정한 수치이며 실제 절약액은 사람마다 다릅니다. 입력한 금액은 이 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다.</p>
         </div>
       </div>
     </div>
@@ -673,6 +859,70 @@
         });
       }
     });
+  })();
+</script>
+<script>
+  // ---------------------------------------------------------------------
+  // 무료 10초 숨은 구독료 계산기: 브라우저 안에서만 계산 (서버 전송 없음)
+  // ---------------------------------------------------------------------
+  (function () {
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("#calc-form input[data-cat]"));
+    if (!inputs.length) return;
+    var SAVE_RATE = 0.3;
+    var monthEl = document.getElementById("calc-month");
+    var yearEl = document.getElementById("calc-year");
+    var threeEl = document.getElementById("calc-3y");
+    var saveMonthEl = document.getElementById("calc-save-month");
+    var saveYearEl = document.getElementById("calc-save-year");
+    var resetBtn = document.getElementById("calc-reset");
+
+    function won(n) { return Math.round(n).toLocaleString("ko-KR"); }
+    function readVal(inp) {
+      var v = parseFloat(String(inp.value).replace(/[^0-9.]/g, ""));
+      if (!isFinite(v) || v < 0) return 0;
+      return Math.min(v, 100000000);
+    }
+    function syncChips(inp) {
+      var v = readVal(inp);
+      document.querySelectorAll('.calc-chip[data-target="' + inp.id + '"]').forEach(function (c) {
+        c.classList.toggle("active", v > 0 && Number(c.getAttribute("data-fill")) === v);
+      });
+    }
+    function recalc() {
+      var total = 0;
+      inputs.forEach(function (inp) { total += readVal(inp); syncChips(inp); });
+      var year = total * 12;
+      var three = total * 36;
+      var saveM = total * SAVE_RATE;
+      monthEl.innerHTML = won(total) + "<small>원/월</small>";
+      yearEl.innerHTML = won(year) + "<small>원/년</small>";
+      threeEl.innerHTML = won(three) + "<small>원</small>";
+      saveMonthEl.innerHTML = won(saveM) + "<small>원/월</small>";
+      saveYearEl.textContent = "연 " + won(saveM * 12) + "원 · 3년 " + won(saveM * 36) + "원";
+    }
+    inputs.forEach(function (inp) {
+      inp.addEventListener("input", recalc);
+      inp.addEventListener("change", function () {
+        var v = readVal(inp);
+        if (v > 0) inp.value = String(Math.round(v));
+        recalc();
+      });
+    });
+    document.querySelectorAll(".calc-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var inp = document.getElementById(chip.getAttribute("data-target"));
+        if (!inp) return;
+        var fill = Number(chip.getAttribute("data-fill"));
+        if (readVal(inp) === fill) { inp.value = ""; } else { inp.value = String(fill); }
+        recalc();
+      });
+    });
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      inputs.forEach(function (inp) { inp.value = ""; });
+      recalc();
+      inputs[0].focus();
+    });
+    recalc();
   })();
 </script>
 </body>
