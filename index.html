@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구독·고정지출 새는 돈 방어 &amp; 해지 D-Day 자동화 키트 | Sub Shield Kit</title>
+<meta name="description" content="새는 구독료를 한 장의 시트로 잡으세요. 월·연 고정지출 자동 집계, 해지 D-Day 자동 계산, 무료체험 유료전환 알림, 연간 지출 캘린더까지. 구글시트·엑셀에서 바로 쓰는 구독 방어 키트. 출시 특가 12,900원.">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="구독·고정지출 새는 돈 방어 &amp; 해지 D-Day 자동화 키트">
+<meta property="og:description" content="월 고정지출·절약 가능액·갱신 임박·무료체험 전환일을 한 장의 시트에서 자동 계산. 구글시트·엑셀 템플릿, 출시 특가 12,900원 (정가 29,000원).">
+<meta property="og:url" content="https://jisu1989.github.io/sub-shield-kit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Cpath d='M32 12l16 6v12c0 10-6.8 17.6-16 22-9.2-4.4-16-12-16-22V18l16-6z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0F172A;
+    --navy-soft:#1E293B;
+    --teal:#0F766E;
+    --teal-dark:#115E59;
+    --teal-soft:#CCFBF1;
+    --mint:#D1FAE5;
+    --amber:#B45309;
+    --amber-bg:#FEF3C7;
+    --red:#B91C1C;
+    --red-bg:#FEE2E2;
+    --ink:#111827;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+    --shadow-lg:0 24px 60px rgba(15,23,42,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  img,svg{display:block}
+  a{color:inherit}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.02em;
+    padding:6px 12px;border-radius:999px;
+    background:var(--teal-soft);color:var(--teal-dark);
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid rgba(226,232,240,.8);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;flex:none}
+  .brand .mark svg{width:20px;height:20px}
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .nav-links{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14.5px;font-weight:600;color:#334155}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{color:var(--teal-dark)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:800;text-decoration:none;cursor:pointer;
+    border-radius:12px;border:0;font-family:inherit;
+    padding:13px 20px;font-size:15px;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:#fff;color:var(--teal-dark);border:1.5px solid #99D6CE}
+  .btn-ghost:hover{background:#F0FDFA}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:#1E293B}
+  .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(15,118,110,.16), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(37,99,235,.10), transparent 60%),
+      linear-gradient(180deg,#FFFFFF 0%, #F0FDFA 100%);
+    border-bottom:1px solid var(--line);
+    padding:72px 0 64px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,56px);
+    line-height:1.18;letter-spacing:-.03em;
+    margin:18px 0 18px;font-weight:900;
+  }
+  .hero h1 em{font-style:normal;color:var(--teal);background:linear-gradient(transparent 62%, var(--teal-soft) 62%);padding:0 3px}
+  .hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#334155;margin:0 0 26px;max-width:560px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .price-line{display:flex;align-items:baseline;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .price-line .now{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+  .price-line .was{color:#94A3B8;text-decoration:line-through;font-weight:700}
+  .price-line .off{font-size:12.5px;font-weight:800;background:var(--red-bg);color:var(--red);padding:3px 9px;border-radius:999px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;font-size:13.5px;color:#475569;font-weight:600}
+  .trust li{display:flex;align-items:center;gap:6px}
+  .trust svg{width:16px;height:16px;flex:none;color:var(--teal)}
+
+  /* dashboard mock */
+  .mock{
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow-lg);padding:18px 18px 16px;transform:rotate(.4deg);
+  }
+  .mock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .mock-title{font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .mock-date{font-size:11.5px;color:var(--muted);font-weight:700;background:#F1F5F9;padding:3px 9px;border-radius:999px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{
+    border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;
+  }
+  .kpi.accent{background:linear-gradient(180deg,#F0FDFA,#CCFBF1);border-color:#99D6CE}
+  .kpi.warn{background:#FFFBEB;border-color:#FDE68A}
+  .kpi .l{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+  .kpi .v{font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+  .kpi .v small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:3px}
+  .kpi.accent .v{color:var(--teal-dark)}
+  .kpi.warn .v{color:var(--amber)}
+  .mock-rows{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:6px}
+  .mrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:12.5px}
+  .mrow .name{font-weight:700;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mrow .amt{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .tag.keep{background:var(--mint);color:#166534}
+  .tag.check{background:var(--amber-bg);color:#92400E}
+  .tag.cancel{background:var(--red-bg);color:#991B1B}
+  .tag.dday{background:#FFEDD5;color:#7C2D12}
+  .mock-foot{font-size:11px;color:var(--muted);margin-top:10px;text-align:right}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:760px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(26px,3vw,38px);line-height:1.25;letter-spacing:-.03em;margin:14px 0 12px;font-weight:900}
+  .sec-head p{font-size:16.5px;color:#475569;margin:0}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 4px 14px rgba(15,23,42,.04);
+  }
+  .card h3{font-size:17px;margin:12px 0 8px;letter-spacing:-.02em;font-weight:800}
+  .card p{font-size:14.5px;color:#475569;margin:0}
+  .icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal-dark);
+  }
+  .icon svg{width:22px;height:22px}
+  .icon.amber{background:var(--amber-bg);color:var(--amber)}
+  .icon.red{background:var(--red-bg);color:var(--red)}
+  .icon.blue{background:#DBEAFE;color:#1D4ED8}
+
+  /* tab cards */
+  .tab-card{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+  .tab-card .num{position:absolute;right:16px;top:12px;font-size:40px;font-weight:900;color:#F1F5F9;letter-spacing:-.04em;line-height:1}
+  .tab-card h3{margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1F5F9;color:#334155}
+  .tab-card ul{margin:4px 0 0;padding:0 0 0 18px;font-size:13.5px;color:#475569}
+  .tab-card li{margin:3px 0}
+
+  /* steps */
+  .step{position:relative;padding:24px 22px 22px}
+  .step .stepnum{
+    width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:15px;margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px}
+  .step .where{font-size:12px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);display:inline-block;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+  .link-row{display:flex;align-items:center;justify-content:center;color:#94A3B8;font-weight:900;font-size:20px}
+
+  /* fit */
+  .fit-card{padding:26px}
+  .fit-card h3{display:flex;align-items:center;gap:8px}
+  .fit-card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  .fit-card li{display:flex;gap:9px;font-size:14.5px;color:#334155}
+  .fit-card li svg{width:18px;height:18px;flex:none;margin-top:3px}
+  .y li svg{color:var(--teal)}
+  .n li svg{color:#94A3B8}
+
+  /* pricing */
+  .pricing{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;
+  }
+  .price-card{
+    background:var(--navy);color:#E2E8F0;border-radius:24px;padding:34px 32px;box-shadow:var(--shadow-lg);
+    position:relative;overflow:hidden;
+  }
+  .price-card::after{
+    content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle, rgba(45,212,191,.32), transparent 70%);
+  }
+  .price-card .eyebrow{background:rgba(45,212,191,.16);color:#5EEAD4}
+  .price-card .eyebrow::before{background:#2DD4BF}
+  .price-card h3{font-size:24px;margin:16px 0 6px;color:#fff;letter-spacing:-.02em}
+  .price-card .desc{color:#94A3B8;font-size:14.5px;margin:0 0 20px}
+  .big-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+  .big-price .was{text-decoration:line-through;color:#64748B;font-weight:700;font-size:18px}
+  .big-price .now{font-size:46px;font-weight:900;letter-spacing:-.03em;color:#fff}
+  .big-price .unit{font-size:18px;font-weight:700;color:#CBD5E1}
+  .save{display:inline-block;font-size:12.5px;font-weight:800;color:#5EEAD4;border:1px solid rgba(94,234,212,.4);padding:3px 10px;border-radius:999px;margin-bottom:22px}
+  .price-card .btn-primary{width:100%;padding:16px 20px;font-size:16.5px;border-radius:14px;background:#14B8A6;color:#042F2E}
+  .price-card .btn-primary:hover{background:#2DD4BF}
+  .cta-note{font-size:12.5px;color:#94A3B8;margin:10px 0 0;text-align:center;min-height:20px}
+  .cta-note.show{color:#FDE68A;font-weight:700}
+  .included{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px;font-size:14px;color:#CBD5E1}
+  .included li{display:flex;gap:9px;align-items:flex-start}
+  .included svg{width:17px;height:17px;color:#2DD4BF;flex:none;margin-top:3px}
+  .price-side{display:grid;gap:16px}
+  .mini-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .mini-card h4{margin:0 0 10px;font-size:15.5px;letter-spacing:-.01em}
+  .mini-card ul{margin:0;padding:0 0 0 18px;font-size:13.8px;color:#475569;display:grid;gap:5px}
+  .file-pill{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:700;margin-top:8px;background:#F8FAFC}
+  .file-pill span.b{font-size:11px;font-weight:800;background:var(--teal-soft);color:var(--teal-dark);padding:2px 7px;border-radius:6px}
+
+  /* faq */
+  details.faq{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;
+  }
+  details.faq + details.faq{margin-top:10px}
+  details.faq summary{
+    cursor:pointer;list-style:none;padding:18px 20px;font-weight:800;font-size:15.5px;
+    display:flex;justify-content:space-between;gap:14px;align-items:center;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:22px;font-weight:600;color:var(--teal);line-height:1}
+  details.faq[open] summary::after{content:"−"}
+  details.faq .ans{padding:0 20px 18px;font-size:14.5px;color:#475569}
+
+  /* final cta */
+  .final{
+    background:linear-gradient(135deg,var(--teal-dark),#0F766E 55%,#0E7490);
+    color:#fff;border-radius:24px;padding:44px 38px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    box-shadow:var(--shadow-lg);
+  }
+  .final h2{margin:0 0 6px;font-size:clamp(24px,2.7vw,34px);letter-spacing:-.03em}
+  .final p{margin:0;color:#CCFBF1;font-size:15px}
+  .final .btn-primary{background:#fff;color:var(--teal-dark)}
+  .final .btn-primary:hover{background:#F0FDFA}
+
+  footer.site{background:var(--navy);color:#94A3B8;padding:34px 0 40px;margin-top:84px;font-size:13px}
+  footer.site .foot-grid{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  footer.site strong{color:#E2E8F0}
+  footer.site p{margin:4px 0 0;max-width:680px}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--navy);color:#fff;font-size:14px;font-weight:700;
+    padding:12px 18px;border-radius:12px;box-shadow:var(--shadow-lg);
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:80;max-width:calc(100% - 32px);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .link-row{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{width:min(100% - 28px,1120px)}
+    section{padding:60px 0}
+    .hero{padding:46px 0 46px}
+    .grid-4{grid-template-columns:1fr}
+    .kpi-grid{grid-template-columns:1fr 1fr}
+    .final{padding:30px 22px}
+    .price-card{padding:26px 22px}
+    .brand small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Sub Shield Kit 홈">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 2.6v5.2c0 4.4-2.9 7.7-7 9.7-4.1-2-7-5.3-7-9.7V5.6L12 3z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg>
+      </span>
+      <span>Sub Shield Kit<small>구독·고정지출 방어 키트</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">이런 고민</a></li>
+      <li><a href="#features">구성</a></li>
+      <li><a href="#how">사용법</a></li>
+      <li><a href="#pricing">가격</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="#pricing">출시 특가 12,900원</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">구독·고정지출 방어 &amp; 해지 D-Day 자동화 키트</span>
+        <h1>새는 구독료,<br>이제 <em>시트 하나</em>로<br>잡으세요.</h1>
+        <p class="lead">매달 빠져나가는 구독·멤버십·클라우드 요금을 한 표에 모으면, 월·연 고정지출과 해지 D-Day, 절약 가능액, 무료체험 유료전환일까지 전부 자동으로 계산됩니다. 구글시트와 엑셀에서 바로 쓰는 스프레드시트 템플릿입니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#pricing" data-checkout>출시 특가로 구매하기</a>
+          <a class="btn btn-ghost" href="#features">키트 구성 먼저 보기</a>
+        </div>
+        <div class="price-line">
+          <span class="now">12,900원</span>
+          <span class="was">정가 29,000원</span>
+          <span class="off">55% 할인 · 출시 특가</span>
+        </div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>구글시트 · 엑셀(.xlsx) 동시 지원</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>설치·가입·매크로 없이 바로 사용</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>100% 가상 더미 데이터로 만든 오리지널 템플릿</li>
+        </ul>
+      </div>
+
+      <!-- dashboard preview (illustrative dummy data) -->
+      <div class="mock" aria-label="대시보드 예시 화면 (가상 더미 데이터)">
+        <div class="mock-head">
+          <span class="mock-title">구독·고정지출 방어 대시보드</span>
+          <span class="mock-date">예시 화면 · 더미 데이터</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi accent"><div class="l">월 총 고정지출</div><div class="v">305,525<small>원/월</small></div></div>
+          <div class="kpi"><div class="l">연간 환산액</div><div class="v">3,666,300<small>원/년</small></div></div>
+          <div class="kpi warn"><div class="l">절약 가능액 (월)</div><div class="v">105,950<small>원/월</small></div></div>
+          <div class="kpi warn"><div class="l">D-7 이내 갱신 임박</div><div class="v">9<small>건</small></div></div>
+        </div>
+        <div class="mock-rows">
+          <div class="mrow"><span class="name">비디오박스 프리미엄 · 월간</span><span class="amt">17,000원</span><span class="tag dday">D-3</span></div>
+          <div class="mrow"><span class="name">오디오북 클럽 · 월간</span><span class="amt">7,900원</span><span class="tag cancel">해지예정</span></div>
+          <div class="mrow"><span class="name">무비플로우 스탠다드 · 월간</span><span class="amt">9,900원</span><span class="tag check">검토필요</span></div>
+          <div class="mrow"><span class="name">클라우드 스토리지 200GB · 월간</span><span class="amt">3,300원</span><span class="tag keep">유지</span></div>
+        </div>
+        <div class="mock-foot">※ 위 수치는 모두 가상의 샘플 데이터입니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">흔한 새는 돈</span>
+        <h2>구독료는 한 번에 새지 않습니다.<br>조금씩, 그리고 매달 빠져나갑니다.</h2>
+        <p>월 1만 원대 구독도 여럿이 쌓이면 연간 지출은 수십만 원이 됩니다. 문제는 <b>언제 얼마가 빠져나가는지</b>를 한눈에 못 본다는 점입니다.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></div>
+          <h3>안 쓰는 OTT·음악 구독</h3>
+          <p>보지도 않는 영상·음악·독서 구독이 매달 자동결제로 빠져나가도 모르기 쉽습니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>무료체험 전환일을 놓침</h3>
+          <p>“며칠 뒤 끝난다”고 기억했지만, 그날이 지나면 유료로 자동 전환됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></div>
+          <h3>연간 결제가 몰리는 달</h3>
+          <p>연간 구독료가 한 달에 겹치면 그 달 지출이 갑자기 튀는데, 미리 모아 보기가 어렵습니다.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M16.5 16.5l3 3"/></svg></div>
+          <h3>해지했는데 계속 결제</h3>
+          <p>해지했다고 생각했던 구독이 다음 달에도 찍혀 있을 때, 확인할 기록이 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="alt" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">키트 구성 · 시트 5탭</span>
+        <h2>입력은 딱 한 번,<br>계산은 전부 자동입니다.</h2>
+        <p>노란색 칸만 채우면 대시보드, D-Day, 월·연 환산, 연간 캘린더가 알아서 다시 계산됩니다. 모든 수식은 표준 함수만 사용해 구글시트와 엑셀에서 똑같이 작동합니다.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card tab-card">
+          <span class="num">01</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5v-16z"/><path d="M8 7h8M8 11h6"/></svg></div>
+          <h3>사용가이드</h3>
+          <p>10분이면 끝나는 3단계 초기 세팅과 주 1회 10분 점검 루틴을 그대로 따라 할 수 있게 정리했습니다.</p>
+          <div class="chips"><span class="chip">3단계 세팅</span><span class="chip">활용 팁</span><span class="chip">계산 규칙</span></div>
+        </div>
+        <div class="card tab-card">
+          <span class="num">02</span>
+          <div class="icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="12" y="7" width="3" height="9" rx="1"/><rect x="17" y="13" width="3" height="3" rx="1"/></svg></div>
+          <h3>대시보드</h3>
+          <p>월 총 고정지출·연간 환산액·절약 가능액(월/연)·D-7 이내 갱신 임박 건수·카테고리별 합계를 한 화면에서 봅니다.</p>
+          <div class="chips"><span class="chip">월·연 고정지출</span><span class="chip">절약 가능액</span><span class="chip">카테고리 5종</span></div>
+        </div>
+        <div class="card tab-card">
+          <span class="num">03</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg></div>
+          <h3>구독·고정지출 목록</h3>
+          <p>서비스명·결제주기·금액·다음결제일을 입력하면 D-Day, 월환산액, 연환산액이 자동 계산됩니다. 카테고리·결제주기·상태는 드롭다운 선택.</p>
+          <div class="chips"><span class="chip">D-Day 자동</span><span class="chip">드롭다운</span><span class="chip">월/연 환산</span></div>
+        </div>
+        <div class="card tab-card">
+          <span class="num">04</span>
+          <div class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 7-3 9h18c0-2-3-2-3-9z"/><path d="M10 21h4"/></svg></div>
+          <h3>무료체험 해지 알림</h3>
+          <p>체험 시작일과 유료전환일만 적으면 남은 일수(D-Day)가 자동 계산됩니다. 취소 URL과 해지여부도 함께 관리하세요.</p>
+          <div class="chips"><span class="chip">유료전환 D-Day</span><span class="chip">취소 URL</span><span class="chip">해지여부</span></div>
+        </div>
+        <div class="card tab-card">
+          <span class="num">05</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h2M12 14h2M16 14h.01M8 17.5h2M12 17.5h2"/></svg></div>
+          <h3>연간지출 캘린더</h3>
+          <p>1~12월 월별 예상 지출을 자동 집계합니다. 연간 결제가 몰리는 달과 지출이 가장 큰 달을 바로 확인하세요.</p>
+          <div class="chips"><span class="chip">1~12월 합계</span><span class="chip">연간 결제 월</span><span class="chip">월 평균</span></div>
+        </div>
+        <div class="card tab-card" style="background:linear-gradient(180deg,#F0FDFA,#fff);border-color:#99D6CE">
+          <span class="num">+</span>
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.2c0 4.4-2.9 7.7-7 9.7-4.1-2-7-5.3-7-9.7V5.6L12 3z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg></div>
+          <h3>바로 쓰는 60행 슬롯</h3>
+          <p>5~64행에 수식·드롭다운·조건부 서식이 미리 들어 있어 그대로 덮어쓰기만 하면 됩니다. 샘플 더미 데이터로 먼저 써 보세요.</p>
+          <div class="chips"><span class="chip">60행 확장</span><span class="chip">조건부 서식</span><span class="chip">샘플 23건</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">사용법 · 3단계</span>
+        <h2>세팅 10분, 이후엔 주 1회 10분.</h2>
+        <p>복잡한 설정이나 연동은 없습니다. 시트를 복사하고, 쓰는 구독을 적고, 대시보드를 보면 끝입니다.</p>
+      </div>
+      <div class="grid-3" style="grid-template-columns:1fr 28px 1fr 28px 1fr">
+        <div class="card step">
+          <div class="stepnum">1</div>
+          <span class="where">구독_고정지출_목록</span>
+          <h3>내 구독 입력</h3>
+          <p>샘플 행을 지우고 실제 구독을 적습니다. 카테고리·결제주기·상태는 드롭다운에서 고르면 끝.</p>
+        </div>
+        <div class="link-row" aria-hidden="true">→</div>
+        <div class="card step">
+          <div class="stepnum">2</div>
+          <span class="where">무료체험_해지알림</span>
+          <h3>무료체험 등록</h3>
+          <p>체험 시작일과 유료전환일, 취소 URL을 적습니다. D-Day와 전환 임박 알림이 자동으로 잡힙니다.</p>
+        </div>
+        <div class="link-row" aria-hidden="true">→</div>
+        <div class="card step">
+          <div class="stepnum">3</div>
+          <span class="where">대시보드 · 연간캘린더</span>
+          <h3>확인하고 결정</h3>
+          <p>절약 가능액과 D-7 임박 목록을 보고 유지·검토·해지를 결정하세요. 해지 후 상태를 바꾸면 자동 반영됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIT ============ -->
+  <section class="alt" id="fit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">이런 분께 맞습니다</span>
+        <h2>구독이 5개를 넘어가는 순간부터<br>관리 도구가 필요합니다.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card fit-card y">
+          <h3 style="margin-top:0"><span class="icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>이런 분께 추천</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>OTT·음악·AI·클라우드·멤버십 구독을 여러 개 쓰는 분</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>매달 카드 명세서를 보고 “이게 뭐지?” 싶은 결제가 있는 분</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>무료체험 뒤 유료전환을 자주 놓치는 분</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>한 해 고정지출을 줄이고 싶은 1인 가구·부부·소규모 팀</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>복잡한 가계부 앱 없이 시트 한 장으로 끝내고 싶은 분</li>
+          </ul>
+        </div>
+        <div class="card fit-card n">
+          <h3 style="margin-top:0"><span class="icon" aria-hidden="true" style="width:32px;height:32px;background:#F1F5F9;color:#64748B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>이런 경우엔 부족할 수 있어요</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>은행계좌·카드 내역을 자동으로 불러오는 기능은 없습니다 (직접 입력형)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>구독 해지를 대신 진행해 주지는 않습니다. 해지 링크와 일정만 정리해 드립니다</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>세무·회계 신고용 장부, 부가세 계산 기능은 포함되지 않습니다</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>구글 계정·PC가 전혀 없는 환경 (엑셀 파일은 사용 가능)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">가격 · 출시 특가</span>
+        <h2>한 번 구매로 계속 쓰는<br>구독 방어 템플릿.</h2>
+        <p>출시 특가 12,900원. 정가 29,000원에서 55% 할인한 가격입니다.</p>
+      </div>
+      <div class="pricing">
+        <div class="price-card">
+          <span class="eyebrow">출시 특가</span>
+          <h3>구독·고정지출 새는 돈 방어 &amp; 해지 D-Day 자동화 키트</h3>
+          <p class="desc">구글시트 템플릿 사본 + 엑셀(.xlsx) 원본 · 시트 5탭 풀 구성</p>
+          <div class="big-price">
+            <span class="was">29,000원</span>
+            <span class="now">12,900</span><span class="unit">원</span>
+          </div>
+          <span class="save">정가 대비 55% 할인 · 출시 특가 기간 한정</span>
+          <button class="btn btn-primary" type="button" data-checkout>출시 특가 12,900원으로 구매하기</button>
+          <p class="cta-note" id="cta-note" role="status" aria-live="polite">결제 링크를 준비 중입니다. 곧 이 버튼으로 바로 구매할 수 있어요.</p>
+          <ul class="included">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>구독·고정지출 목록 60행 슬롯 (드롭다운 · 조건부 서식 포함)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>대시보드 자동 집계 (월·연 고정지출, 절약 가능액, D-7 임박)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>무료체험 해지 알림 + 연간지출 캘린더 (1~12월)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>사용가이드 5탭 전체 + 샘플 더미 데이터 23건</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>개인용 자유 수정 (재판매·재배포 제외)</li>
+          </ul>
+        </div>
+        <div class="price-side">
+          <div class="mini-card">
+            <h4>받는 파일</h4>
+            <div class="file-pill"><span class="b">Google Sheets</span> 템플릿 사본 링크 → 내 드라이브에 ‘사본 만들기’</div>
+            <div class="file-pill"><span class="b">Excel .xlsx</span> 원본 파일 다운로드 → 엑셀에서 바로 사용</div>
+          </div>
+          <div class="mini-card">
+            <h4>구매 전 확인하세요</h4>
+            <ul>
+              <li>구글 계정은 무료 구글시트 사용 시에만 필요합니다.</li>
+              <li>모든 샘플 금액·서비스명은 가상의 더미 데이터입니다.</li>
+              <li>실제 결제·해지에는 특정 서비스의 계정과 약관이 적용됩니다.</li>
+              <li>디지털 파일 특성상 다운로드(사본 생성) 후에는 환불이 어렵습니다.</li>
+            </ul>
+          </div>
+          <div class="mini-card" style="background:#F0FDFA;border-color:#99D6CE">
+            <h4 style="margin-bottom:4px">환산하면 월 1,075원 꼴</h4>
+            <p style="margin:0;font-size:13.5px;color:#475569">12,900원을 12개월로 나누면 월 1,075원. 구독 하나만 정리해도 본전을 넘기는 가격입니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="alt" id="faq">
+    <div class="wrap" style="max-width:860px">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <details class="faq" open>
+        <summary>구글 계정이 없어도 사용할 수 있나요?</summary>
+        <div class="ans">네. 포함된 엑셀(.xlsx) 파일은 엑셀에서 바로 쓸 수 있습니다. 구글시트로 쓰실 경우 무료 구글 계정만 있으면 되고, 받은 링크에서 ‘사본 만들기’로 내 드라이브에 복사한 뒤 사용하시면 됩니다.</div>
+      </details>
+      <details class="faq">
+        <summary>설치나 매크로, 별도 가입이 필요한가요?</summary>
+        <div class="ans">아니요. 표준 스프레드시트 함수만 사용하는 파일이라 설치·매크로·외부 연동 없이 열자마자 작동합니다. 인터넷이 없어도 엑셀에서는 그대로 계산됩니다.</div>
+      </details>
+      <details class="faq">
+        <summary>제 구독 개인정보가 판매자에게 전달되나요?</summary>
+        <div class="ans">아니요. 템플릿은 빈 양식과 가상의 샘플 데이터만 들어 있는 파일입니다. 고객님이 입력하는 서비스명·금액·날짜는 고객님의 시트(또는 사본) 안에만 저장되며, 판매자나 제3자에게 전송되지 않습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>구독을 몇 개까지 넣을 수 있나요?</summary>
+        <div class="ans">기본으로 5~64행(60개 구독)에 수식과 드롭다운이 미리 적용되어 있습니다. 더 필요하면 마지막 행을 복사해 아래로 붙여넣어 확장하시면 됩니다.</div>
+      </details>
+      <details class="faq">
+        <summary>D-Day는 어떻게 계산되나요?</summary>
+        <div class="ans">다음결제일(또는 유료전환일)에서 오늘 날짜(TODAY)를 뺀 일수입니다. 오늘이 D-0이고, 남은 날이 3일이면 D-3, 이미 지났으면 D+로 표시됩니다. 시트를 열 때마다 오늘 기준으로 자동 갱신됩니다.</div>
+      </details>
+      <details class="faq">
+        <summary>환불 정책은 어떻게 되나요?</summary>
+        <div class="ans">디지털 파일 특성상 파일을 내려받거나 구글시트 사본을 생성한 뒤에는 환불이 어렵습니다. 구매 전 구성과 FAQ를 꼭 확인해 주세요. 결제 링크가 열리기 전에 문의가 있으시면 판매 페이지 안내를 따라 주세요.</div>
+      </details>
+      <details class="faq">
+        <summary>여러 기기에서 쓸 수 있나요?</summary>
+        <div class="ans">구글시트 사본은 본인 구글 계정으로 어느 기기에서든 열 수 있습니다. 스마트폰 구글시트 앱에서도 열람·수정이 가능하지만, 표가 넓은 편이라 PC 사용을 권장합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section id="cta" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2>이번 달 구독료부터 정리해 보세요.</h2>
+          <p>출시 특가 12,900원 (정가 29,000원) · 구글시트 · 엑셀 · 설치 없음</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-checkout>출시 특가로 구매하기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <strong>Sub Shield Kit</strong> — 구독·고정지출 새는 돈 방어 &amp; 해지 D-Day 자동화 키트
+      <p>본 페이지의 모든 서비스명·금액·수치는 가상의 더미 데이터이며, 특정 회사·서비스와 제휴하거나 보증하지 않습니다. 이 템플릿은 지출 관리와 일정 관리를 돕는 계산 보조 도구이며 실제 결제·해지는 각 서비스에서 직접 진행해야 합니다.</p>
+    </div>
+    <div style="text-align:right">
+      <div>© 2026 Sub Shield Kit</div>
+      <div style="margin-top:4px">문의·환불: 구매하신 판매 페이지 안내 참고</div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ---------------------------------------------------------------------
+  // CHECKOUT_URL: 검로드(Gumroad) 등 판매 상품 링크를 아래 문자열에 넣으면
+  // 모든 구매 버튼이 그 링크로 바로 연결됩니다. (빈 값이면 준비 중 안내)
+  // ---------------------------------------------------------------------
+  var CHECKOUT_URL = "";
+
+  (function () {
+    var toast = document.getElementById("toast");
+    var note = document.getElementById("cta-note");
+    var timer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+    }
+
+    document.querySelectorAll("[data-checkout]").forEach(function (el) {
+      if (CHECKOUT_URL) {
+        if (el.tagName === "A") { el.href = CHECKOUT_URL; el.target = "_blank"; el.rel = "noopener"; }
+        el.addEventListener("click", function () {
+          if (el.tagName !== "A") window.open(CHECKOUT_URL, "_blank", "noopener");
+        });
+      } else {
+        el.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          showToast("결제 링크를 준비 중입니다. 곧 열립니다.");
+          if (note) {
+            note.classList.add("show");
+            note.textContent = "결제 링크를 준비 중입니다. 곧 이 버튼으로 바로 구매할 수 있어요.";
+          }
+          var target = document.getElementById("pricing");
+          if (target && el.tagName === "A") target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    });
+  })();
+</script>
+</body>
+</html>
