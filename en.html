@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubShield &amp; Money Shield — Subscription &amp; Cashflow Defense Kits (Google Sheets &amp; Excel)</title>
+<meta name="description" content="Stop subscription leaks and build an emergency fund &amp; goal-savings plan. Two Google Sheets &amp; Excel templates — $9 each, or $15 for the All-in-One Money Shield Bundle. Free 10-second subscription waste calculator (USD) inside.">
+<meta name="theme-color" content="#0F766E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SubShield &amp; Money Shield — Subscription &amp; Cashflow Defense Kits">
+<meta property="og:description" content="SubShield Kit ($9) stops subscription leaks. Cashflow &amp; Goal Shield Kit ($9) builds your emergency fund &amp; goal savings. Get both for $15. Free subscription waste calculator inside.">
+<meta property="og:url" content="https://jisu1989.github.io/sub-shield-kit/en.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ko" href="https://jisu1989.github.io/sub-shield-kit/">
+<link rel="alternate" hreflang="en" href="https://jisu1989.github.io/sub-shield-kit/en.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Cpath d='M32 12l16 6v12c0 10-6.8 17.6-16 22-9.2-4.4-16-12-16-22V18l16-6z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0F172A;
+    --navy-soft:#1E293B;
+    --teal:#0F766E;
+    --teal-dark:#115E59;
+    --teal-soft:#CCFBF1;
+    --mint:#D1FAE5;
+    --amber:#B45309;
+    --amber-bg:#FEF3C7;
+    --red:#B91C1C;
+    --red-bg:#FEE2E2;
+    --ink:#111827;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+    --shadow-lg:0 24px 60px rgba(15,23,42,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  img,svg{display:block}
+  a{color:inherit}
+  .wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.02em;
+    padding:6px 12px;border-radius:999px;
+    background:var(--teal-soft);color:var(--teal-dark);
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid rgba(226,232,240,.8);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.01em}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;flex:none}
+  .brand .mark svg{width:20px;height:20px}
+  .brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .nav-links{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14.5px;font-weight:600;color:#334155}
+  .nav-links a{text-decoration:none}
+  .nav-links a:hover{color:var(--teal-dark)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:800;text-decoration:none;cursor:pointer;
+    border-radius:12px;border:0;font-family:inherit;
+    padding:13px 20px;font-size:15px;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:#fff;color:var(--teal-dark);border:1.5px solid #99D6CE}
+  .btn-ghost:hover{background:#F0FDFA}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover{background:#1E293B}
+  .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(15,118,110,.16), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(37,99,235,.10), transparent 60%),
+      linear-gradient(180deg,#FFFFFF 0%, #F0FDFA 100%);
+    border-bottom:1px solid var(--line);
+    padding:72px 0 64px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,56px);
+    line-height:1.18;letter-spacing:-.03em;
+    margin:18px 0 18px;font-weight:900;
+  }
+  .hero h1 em{font-style:normal;color:var(--teal);background:linear-gradient(transparent 62%, var(--teal-soft) 62%);padding:0 3px}
+  .hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#334155;margin:0 0 26px;max-width:560px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .price-line{display:flex;align-items:baseline;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .price-line .now{font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+  .price-line .was{color:#94A3B8;text-decoration:line-through;font-weight:700}
+  .price-line .off{font-size:12.5px;font-weight:800;background:var(--red-bg);color:var(--red);padding:3px 9px;border-radius:999px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;font-size:13.5px;color:#475569;font-weight:600}
+  .trust li{display:flex;align-items:center;gap:6px}
+  .trust svg{width:16px;height:16px;flex:none;color:var(--teal)}
+
+  /* dashboard mock */
+  .mock{
+    background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow-lg);padding:18px 18px 16px;transform:rotate(.4deg);
+  }
+  .mock-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .mock-title{font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .mock-date{font-size:11.5px;color:var(--muted);font-weight:700;background:#F1F5F9;padding:3px 9px;border-radius:999px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{
+    border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;
+  }
+  .kpi.accent{background:linear-gradient(180deg,#F0FDFA,#CCFBF1);border-color:#99D6CE}
+  .kpi.warn{background:#FFFBEB;border-color:#FDE68A}
+  .kpi .l{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+  .kpi .v{font-size:19px;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+  .kpi .v small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:3px}
+  .kpi.accent .v{color:var(--teal-dark)}
+  .kpi.warn .v{color:var(--amber)}
+  .mock-rows{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:6px}
+  .mrow{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:12.5px}
+  .mrow .name{font-weight:700;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mrow .amt{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .tag.keep{background:var(--mint);color:#166534}
+  .tag.check{background:var(--amber-bg);color:#92400E}
+  .tag.cancel{background:var(--red-bg);color:#991B1B}
+  .tag.dday{background:#FFEDD5;color:#7C2D12}
+  .mock-foot{font-size:11px;color:var(--muted);margin-top:10px;text-align:right}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:760px;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(26px,3vw,38px);line-height:1.25;letter-spacing:-.03em;margin:14px 0 12px;font-weight:900}
+  .sec-head p{font-size:16.5px;color:#475569;margin:0}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 4px 14px rgba(15,23,42,.04);
+  }
+  .card h3{font-size:17px;margin:12px 0 8px;letter-spacing:-.02em;font-weight:800}
+  .card p{font-size:14.5px;color:#475569;margin:0}
+  .icon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--teal-soft);color:var(--teal-dark);
+  }
+  .icon svg{width:22px;height:22px}
+  .icon.amber{background:var(--amber-bg);color:var(--amber)}
+  .icon.red{background:var(--red-bg);color:var(--red)}
+  .icon.blue{background:#DBEAFE;color:#1D4ED8}
+
+  /* tab cards */
+  .tab-card{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+  .tab-card .num{position:absolute;right:16px;top:12px;font-size:40px;font-weight:900;color:#F1F5F9;letter-spacing:-.04em;line-height:1}
+  .tab-card h3{margin-top:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F1F5F9;color:#334155}
+  .tab-card ul{margin:4px 0 0;padding:0 0 0 18px;font-size:13.5px;color:#475569}
+  .tab-card li{margin:3px 0}
+
+  /* steps */
+  .step{position:relative;padding:24px 22px 22px}
+  .step .stepnum{
+    width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-weight:900;font-size:15px;margin-bottom:12px;
+  }
+  .step h3{margin:0 0 6px}
+  .step .where{font-size:12px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);display:inline-block;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+  .link-row{display:flex;align-items:center;justify-content:center;color:#94A3B8;font-weight:900;font-size:20px}
+
+  /* fit */
+  .fit-card{padding:26px}
+  .fit-card h3{display:flex;align-items:center;gap:8px}
+  .fit-card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  .fit-card li{display:flex;gap:9px;font-size:14.5px;color:#334155}
+  .fit-card li svg{width:18px;height:18px;flex:none;margin-top:3px}
+  .y li svg{color:var(--teal)}
+  .n li svg{color:#94A3B8}
+
+  /* pricing */
+  .pricing{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;
+  }
+  .price-card{
+    background:var(--navy);color:#E2E8F0;border-radius:24px;padding:34px 32px;box-shadow:var(--shadow-lg);
+    position:relative;overflow:hidden;
+  }
+  .price-card::after{
+    content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle, rgba(45,212,191,.32), transparent 70%);
+  }
+  .price-card .eyebrow{background:rgba(45,212,191,.16);color:#5EEAD4}
+  .price-card .eyebrow::before{background:#2DD4BF}
+  .price-card h3{font-size:24px;margin:16px 0 6px;color:#fff;letter-spacing:-.02em}
+  .price-card .desc{color:#94A3B8;font-size:14.5px;margin:0 0 20px}
+  .big-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+  .big-price .was{text-decoration:line-through;color:#64748B;font-weight:700;font-size:18px}
+  .big-price .now{font-size:46px;font-weight:900;letter-spacing:-.03em;color:#fff}
+  .big-price .unit{font-size:18px;font-weight:700;color:#CBD5E1}
+  .save{display:inline-block;font-size:12.5px;font-weight:800;color:#5EEAD4;border:1px solid rgba(94,234,212,.4);padding:3px 10px;border-radius:999px;margin-bottom:22px}
+  .price-card .btn-primary{width:100%;padding:16px 20px;font-size:16.5px;border-radius:14px;background:#14B8A6;color:#042F2E}
+  .price-card .btn-primary:hover{background:#2DD4BF}
+  .cta-note{font-size:12.5px;color:#94A3B8;margin:10px 0 0;text-align:center;min-height:20px}
+  .cta-note.show{color:#FDE68A;font-weight:700}
+  .included{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px;font-size:14px;color:#CBD5E1}
+  .included li{display:flex;gap:9px;align-items:flex-start}
+  .included svg{width:17px;height:17px;color:#2DD4BF;flex:none;margin-top:3px}
+  .price-side{display:grid;gap:16px}
+  .mini-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+  .mini-card h4{margin:0 0 10px;font-size:15.5px;letter-spacing:-.01em}
+  .mini-card ul{margin:0;padding:0 0 0 18px;font-size:13.8px;color:#475569;display:grid;gap:5px}
+  .file-pill{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:700;margin-top:8px;background:#F8FAFC}
+  .file-pill span.b{font-size:11px;font-weight:800;background:var(--teal-soft);color:var(--teal-dark);padding:2px 7px;border-radius:6px}
+
+  /* faq */
+  details.faq{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;
+  }
+  details.faq + details.faq{margin-top:10px}
+  details.faq summary{
+    cursor:pointer;list-style:none;padding:18px 20px;font-weight:800;font-size:15.5px;
+    display:flex;justify-content:space-between;gap:14px;align-items:center;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";font-size:22px;font-weight:600;color:var(--teal);line-height:1}
+  details.faq[open] summary::after{content:"−"}
+  details.faq .ans{padding:0 20px 18px;font-size:14.5px;color:#475569}
+
+  /* final cta */
+  .final{
+    background:linear-gradient(135deg,var(--teal-dark),#0F766E 55%,#0E7490);
+    color:#fff;border-radius:24px;padding:44px 38px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    box-shadow:var(--shadow-lg);
+  }
+  .final h2{margin:0 0 6px;font-size:clamp(24px,2.7vw,34px);letter-spacing:-.03em}
+  .final p{margin:0;color:#CCFBF1;font-size:15px}
+  .final .btn-primary{background:#fff;color:var(--teal-dark)}
+  .final .btn-primary:hover{background:#F0FDFA}
+
+  footer.site{background:var(--navy);color:#94A3B8;padding:34px 0 40px;margin-top:84px;font-size:13px}
+  footer.site .foot-grid{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  footer.site strong{color:#E2E8F0}
+  footer.site p{margin:4px 0 0;max-width:680px}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:var(--navy);color:#fff;font-size:14px;font-weight:700;
+    padding:12px 18px;border-radius:12px;box-shadow:var(--shadow-lg);
+    opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:80;max-width:calc(100% - 32px);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- free calculator ---------- */
+  .calc-band{
+    background:
+      radial-gradient(800px 400px at 100% 0%, rgba(15,118,110,.12), transparent 60%),
+      linear-gradient(180deg,#F0FDFA 0%, #FFFFFF 100%);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .calc-card{
+    display:grid;grid-template-columns:1.12fr .88fr;gap:22px;align-items:stretch;
+    background:#fff;border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow-lg);padding:24px;
+  }
+  .calc-inputs{display:grid;gap:9px;align-content:start}
+  .calc-row{
+    display:grid;grid-template-columns:124px 1fr 142px;gap:10px;align-items:center;
+    padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:#F8FAFC;
+  }
+  .calc-cat{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--navy);white-space:nowrap;letter-spacing:-.01em}
+  .calc-cat .dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark);flex:none}
+  .calc-cat .dot svg{width:16px;height:16px}
+  .calc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .calc-chip{
+    font-family:inherit;font-size:12.5px;font-weight:700;color:#334155;
+    background:#fff;border:1px solid #CBD5E1;border-radius:999px;padding:4px 10px;cursor:pointer;
+    transition:background .12s ease, border-color .12s ease, color .12s ease;
+    font-variant-numeric:tabular-nums;line-height:1.3;
+  }
+  .calc-chip:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .calc-chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .calc-field{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #CBD5E1;border-radius:10px;padding:6px 10px}
+  .calc-field:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+  .calc-field input{
+    width:100%;min-width:0;border:0;outline:0;background:transparent;text-align:right;
+    font-family:inherit;font-size:16px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;padding:0;
+  }
+  .calc-field input::placeholder{color:#94A3B8;font-weight:700}
+  .calc-field input::-webkit-outer-spin-button,.calc-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .calc-field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .calc-field span{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .calc-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 0;flex-wrap:wrap}
+  .calc-hint{font-size:12.5px;color:var(--muted);margin:0}
+  .calc-reset{font-family:inherit;font-size:12.5px;font-weight:700;color:#475569;background:none;border:0;cursor:pointer;text-decoration:underline;padding:4px 2px;white-space:nowrap}
+  .calc-reset:hover{color:var(--teal-dark)}
+
+  .calc-result{
+    background:var(--navy);color:#E2E8F0;border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;
+    position:relative;overflow:hidden;
+  }
+  .calc-result::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(45,212,191,.28), transparent 70%);pointer-events:none;
+  }
+  .calc-result > *{position:relative;z-index:1}
+  .calc-result .r-label{font-size:12.5px;font-weight:700;color:#94A3B8;letter-spacing:.02em}
+  .calc-result .r-total{font-size:clamp(30px,3.4vw,42px);font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.15;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+  .calc-result .r-total small{font-size:16px;font-weight:700;color:#CBD5E1;margin-left:4px}
+  .calc-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .calc-mini .cell{background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.22);border-radius:12px;padding:10px 12px}
+  .calc-mini .cell .l{font-size:11.5px;font-weight:700;color:#94A3B8;margin-bottom:2px}
+  .calc-mini .cell .v{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .calc-mini .cell .v small{font-size:11px;font-weight:700;color:#94A3B8;margin-left:2px}
+  .calc-save{background:rgba(45,212,191,.12);border:1px solid rgba(94,234,212,.4);border-radius:14px;padding:11px 14px;margin-bottom:16px}
+  .calc-save .l{font-size:12px;font-weight:800;color:#5EEAD4;margin-bottom:2px}
+  .calc-save .v{font-size:24px;font-weight:900;color:#5EEAD4;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .calc-save .v small{font-size:12.5px;font-weight:700;color:#99F6E4;margin-left:4px}
+  .calc-save .sub{font-size:11.5px;color:#99F6E4;margin-top:2px;font-weight:600}
+  .calc-result .btn-primary{width:100%;padding:15px 16px;font-size:15px;border-radius:14px;background:#14B8A6;color:#042F2E;white-space:normal;line-height:1.35;margin-top:auto}
+  .calc-result .btn-primary:hover{background:#2DD4BF}
+  .calc-note{font-size:11.5px;color:#94A3B8;margin:10px 0 0;line-height:1.5}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .link-row{display:none}
+  }
+  @media (max-width:560px){
+    .wrap{width:min(100% - 28px,1120px)}
+    section{padding:60px 0}
+    .hero{padding:46px 0 46px}
+    .grid-4{grid-template-columns:1fr}
+    .kpi-grid{grid-template-columns:1fr 1fr}
+    .final{padding:30px 22px}
+    .price-card{padding:26px 22px}
+    .brand small{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn{transition:none}
+  }
+  @media (max-width:960px){
+    .calc-card{grid-template-columns:1fr;padding:18px}
+    .calc-result{padding:22px 18px}
+  }
+  @media (max-width:560px){
+    .calc-row{grid-template-columns:1fr;gap:8px;padding:10px}
+    .calc-field{width:100%}
+    .calc-mini{grid-template-columns:1fr}
+    .calc-result .r-total{font-size:32px}
+  }
+  /* ---------- EN page additions ---------- */
+  .nav-right{display:flex;align-items:center;gap:8px;flex:none}
+  .lang-link{
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:800;letter-spacing:.02em;text-decoration:none;
+    color:var(--teal-dark);background:#fff;border:1.5px solid #99D6CE;border-radius:999px;
+    padding:7px 12px;white-space:nowrap;
+  }
+  .lang-link:hover{background:#F0FDFA}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .plan{
+    background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;
+    display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(15,23,42,.05);
+  }
+  .plan h3{font-size:19px;margin:12px 0 4px;letter-spacing:-.02em}
+  .plan .sub{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .plan .p{display:flex;align-items:baseline;gap:8px;margin:0 0 6px;flex-wrap:wrap}
+  .plan .p .amt{font-size:38px;font-weight:900;letter-spacing:-.03em;color:var(--navy)}
+  .plan .p .was{font-size:15px;color:#94A3B8;text-decoration:line-through;font-weight:700}
+  .plan .p small{font-size:12.5px;color:var(--muted);font-weight:700}
+  .plan ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;font-size:13.8px;color:#334155}
+  .plan ul li{display:flex;gap:8px;align-items:flex-start}
+  .plan ul svg{width:16px;height:16px;color:var(--teal);flex:none;margin-top:3px}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan.featured{background:var(--navy);border-color:var(--navy);color:#E2E8F0;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .plan.featured::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(45,212,191,.30), transparent 70%);pointer-events:none}
+  .plan.featured > *{position:relative;z-index:1}
+  .plan.featured .eyebrow{background:rgba(45,212,191,.16);color:#5EEAD4}
+  .plan.featured .eyebrow::before{background:#2DD4BF}
+  .plan.featured h3{color:#fff}
+  .plan.featured .sub{color:#94A3B8}
+  .plan.featured .p .amt{color:#fff}
+  .plan.featured .p small{color:#94A3B8}
+  .plan.featured ul{color:#CBD5E1}
+  .plan.featured ul svg{color:#2DD4BF}
+  .plan.featured .btn-primary{background:#14B8A6;color:#042F2E}
+  .plan.featured .btn-primary:hover{background:#2DD4BF}
+  .badge-best{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;background:var(--amber-bg);color:#92400E;padding:3px 8px;border-radius:999px;vertical-align:middle;letter-spacing:0}
+  .kit-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .kit-head h3{margin:0}
+  .kit-price{font-size:13px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .kit-card{display:flex;flex-direction:column}
+  .kit-lead{font-size:14.5px;color:#475569;margin:4px 0 12px}
+  .kit-tabs{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px;font-size:13.8px;color:#334155}
+  .kit-tabs li{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#F8FAFC}
+  .kit-tabs b{color:var(--teal-dark)}
+  .kit-card .btn{margin-top:auto}
+  .bundle-band{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#115E59,#0F766E 55%,#0E7490);color:#fff;
+    border-radius:22px;padding:24px 28px;margin-top:20px;box-shadow:var(--shadow-lg);
+  }
+  .bundle-band h3{margin:8px 0 4px;font-size:22px;letter-spacing:-.02em}
+  .bundle-band p{margin:0;color:#CCFBF1;font-size:14px}
+  .bundle-band .eyebrow{background:rgba(255,255,255,.16);color:#fff}
+  .bundle-band .eyebrow::before{background:#5EEAD4}
+  .bundle-band .btn{background:#fff;color:var(--teal-dark);flex:none}
+  .bundle-band .btn:hover{background:#F0FDFA}
+  .bundle-note{font-size:13.5px;color:var(--muted);margin:16px 0 0}
+  .bundle-note a{color:var(--teal-dark);font-weight:800}
+  @media (max-width:960px){
+    .plans{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .nav-right .btn-sm{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="SubShield and Money Shield home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 2.6v5.2c0 4.4-2.9 7.7-7 9.7-4.1-2-7-5.3-7-9.7V5.6L12 3z"/><path d="M9 12l2.2 2.2L15 10.4"/></svg>
+      </span>
+      <span>SubShield &amp; Money Shield<small>Money-defense kits for Google Sheets &amp; Excel</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#calc">Free calculator</a></li>
+      <li><a href="#features">What's inside</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="lang-link" href="index.html" hreflang="ko" lang="ko" aria-label="한국어 페이지">한국어</a>
+      <a class="btn btn-primary btn-sm" href="#pricing">From $9</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Subscription &amp; cashflow defense kits · Google Sheets &amp; Excel</span>
+        <h1>Stop the leaks.<br><em>Build your money shield.</em></h1>
+        <p class="lead">SubShield Kit finds the subscriptions quietly draining your account. Cashflow &amp; Goal Shield Kit turns your income and expenses into an emergency fund and a goal-savings plan. Two instant-download spreadsheet templates — or get both in the $15 bundle.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/money-shield-bundle" target="_blank" rel="noopener">Get the $15 bundle</a>
+          <a class="btn btn-ghost" href="#calc">Try the free calculator</a>
+        </div>
+        <div class="price-line">
+          <span class="now">$15</span>
+          <span class="was">$18</span>
+          <span class="off">Save $3 · or $9 each</span>
+        </div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Google Sheets &amp; Excel (.xlsx) · no macros, no sign-up</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>100% fictional sample data · original templates</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Instant download via Gumroad</li>
+        </ul>
+      </div>
+
+      <!-- dashboard preview (illustrative dummy data) -->
+      <div class="mock" aria-label="Example dashboard screen (fictional dummy data)">
+        <div class="mock-head">
+          <span class="mock-title">Money Shield — Defense dashboard</span>
+          <span class="mock-date">Example screen · dummy data</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi accent"><div class="l">Monthly surplus</div><div class="v">$1,730<small>/mo</small></div></div>
+          <div class="kpi"><div class="l">Savings rate</div><div class="v">40.3<small>%</small></div></div>
+          <div class="kpi warn"><div class="l">Emergency fund</div><div class="v">97.8<small>% of goal</small></div></div>
+          <div class="kpi"><div class="l">Defense score</div><div class="v">99<small>/ 100 · A</small></div></div>
+        </div>
+        <div class="mock-rows">
+          <div class="mrow"><span class="name">Emergency fund goal · 6 months</span><span class="amt">97.8%</span><span class="tag dday">D-193</span></div>
+          <div class="mrow"><span class="name">Trip fund · goal saving</span><span class="amt">40.0%</span><span class="tag check">Needs $120/mo</span></div>
+          <div class="mrow"><span class="name">Home move fund · goal saving</span><span class="amt">38.0%</span><span class="tag keep">On track</span></div>
+          <div class="mrow"><span class="name">Car replacement fund</span><span class="amt">67.5%</span><span class="tag keep">On track</span></div>
+        </div>
+        <div class="mock-foot">※ All figures are fictional sample data.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The quiet leaks</span>
+        <h2>Money doesn't vanish all at once.<br>It leaks a little, every month.</h2>
+        <p>Several small subscriptions add up to hundreds a year. The real problem is you can't see <b>when</b> and <b>how much</b> leaves your account — and what's left never makes it into savings or an emergency fund.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></div>
+          <h3>Subscriptions you forgot</h3>
+          <p>Streaming, music, cloud storage and memberships keep auto-renewing long after you stopped using them.</p>
+        </div>
+        <div class="card">
+          <div class="icon amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Free trials that renew silently</h3>
+          <p>You remember "it ends in a few days" — then the day passes and the card is charged.</p>
+        </div>
+        <div class="card">
+          <div class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></svg></div>
+          <h3>Annual bills pile up in one month</h3>
+          <p>When several yearly plans renew in the same month, the budget suddenly spikes — and you didn't see it coming.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.2c0 4.4-2.9 7.7-7 9.7-4.1-2-7-5.3-7-9.7V5.6L12 3z"/><path d="M12 8v4M12 15h.01"/></svg></div>
+          <h3>"I'll save more this month" — and then?</h3>
+          <p>Without a target, a D-Day and a required monthly number, savings and an emergency fund stay a wish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FREE CALCULATOR (10-second subscription waste calculator, USD) ============ -->
+  <section class="calc-band" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Free tool · 10-second subscription waste calculator</span>
+        <h2>What do your subscriptions<br>really cost? See in 10 seconds.</h2>
+        <p>Tap a preset price or type your own monthly amount. We'll add up your monthly, yearly and 3-year totals — plus an estimated savings figure. No sign-up, nothing leaves your browser.</p>
+      </div>
+      <div class="calc-card">
+        <div class="calc-inputs" id="calc-form" role="group" aria-label="Monthly subscription prices by service (USD)">
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 21h8M12 18v3"/><path d="M10 9.5l4 2-4 2z"/></svg></span>Netflix</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-netflix" data-fill="6.99">$6.99</button>
+              <button type="button" class="calc-chip" data-target="calc-netflix" data-fill="15.49">$15.49</button>
+              <button type="button" class="calc-chip" data-target="calc-netflix" data-fill="22.99">$22.99</button>
+            </div>
+            <div class="calc-field">
+              <span>$</span>
+              <input id="calc-netflix" data-cat="netflix" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="0" aria-label="Netflix monthly price (USD)">
+              <span>/mo</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg></span>Spotify</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-spotify" data-fill="11.99">$11.99</button>
+              <button type="button" class="calc-chip" data-target="calc-spotify" data-fill="16.99">$16.99</button>
+            </div>
+            <div class="calc-field">
+              <span>$</span>
+              <input id="calc-spotify" data-cat="spotify" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="0" aria-label="Spotify monthly price (USD)">
+              <span>/mo</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 15.8l-1.8-4.6L5.5 9.4l4.7-1.8L12 3z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"/></svg></span>ChatGPT Plus</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-chatgpt" data-fill="20">$20</button>
+            </div>
+            <div class="calc-field">
+              <span>$</span>
+              <input id="calc-chatgpt" data-cat="chatgpt" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="0" aria-label="ChatGPT Plus monthly price (USD)">
+              <span>/mo</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 01-.7-8.95A6 6 0 0118 9.5a4 4 0 01.5 7.96"/><path d="M12 12v7M9 16l3 3 3-3"/></svg></span>iCloud+</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-icloud" data-fill="2.99">$2.99</button>
+              <button type="button" class="calc-chip" data-target="calc-icloud" data-fill="9.99">$9.99</button>
+            </div>
+            <div class="calc-field">
+              <span>$</span>
+              <input id="calc-icloud" data-cat="icloud" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="0" aria-label="iCloud monthly price (USD)">
+              <span>/mo</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.2 12.2a2 2 0 01-2 1.8H7.2a2 2 0 01-2-1.8L4 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></span>Amazon Prime</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-prime" data-fill="7.49">$7.49</button>
+              <button type="button" class="calc-chip" data-target="calc-prime" data-fill="14.99">$14.99</button>
+            </div>
+            <div class="calc-field">
+              <span>$</span>
+              <input id="calc-prime" data-cat="prime" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="0" aria-label="Amazon Prime monthly price (USD)">
+              <span>/mo</span>
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-cat"><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>Other</div>
+            <div class="calc-chips">
+              <button type="button" class="calc-chip" data-target="calc-other" data-fill="5">$5</button>
+              <button type="button" class="calc-chip" data-target="calc-other" data-fill="10">$10</button>
+              <button type="button" class="calc-chip" data-target="calc-other" data-fill="20">$20</button>
+            </div>
+            <div class="calc-field">
+              <span>$</span>
+              <input id="calc-other" data-cat="other" type="number" inputmode="decimal" min="0" max="100000" step="0.01" placeholder="0" aria-label="Other subscriptions monthly price (USD)">
+              <span>/mo</span>
+            </div>
+          </div>
+          <div class="calc-actions">
+            <p class="calc-hint">Click a chip to fill the price — click it again to clear. Or type your own amount.</p>
+            <button type="button" class="calc-reset" id="calc-reset">Clear all</button>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-totals" role="status" aria-live="polite">
+            <div class="r-label">MONTHLY TOTAL</div>
+            <div class="r-total" id="calc-month">$0<small>/mo</small></div>
+            <div class="calc-mini">
+              <div class="cell"><div class="l">Yearly</div><div class="v" id="calc-year">$0<small>/yr</small></div></div>
+              <div class="cell"><div class="l">3-year total</div><div class="v" id="calc-3y">$0<small></small></div></div>
+            </div>
+            <div class="calc-save">
+              <div class="l">ESTIMATED SAVINGS (assumes 30% of monthly total)</div>
+              <div class="v" id="calc-save-month">$0<small>/mo</small></div>
+              <div class="sub" id="calc-save-year">Yearly $0 · 3 years $0</div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener">Track renewals &amp; cancel dates — SubShield Kit ($9)</a>
+          <p class="calc-note">Want both kits? <a href="https://jisuoh.gumroad.com/l/money-shield-bundle" target="_blank" rel="noopener" style="color:#5EEAD4;font-weight:800">Get the $15 bundle →</a><br>※ Estimated savings assumes 30% of your monthly total is unused or duplicate subscriptions — actual savings vary. Preset prices are typical example plans; check your own plan. Your input stays in this browser and is never sent anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES / WHAT'S INSIDE ============ -->
+  <section class="alt" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">What's inside · 2 kits · 5 tabs each</span>
+        <h2>Enter your numbers once.<br>Everything else is automatic.</h2>
+        <p>Yellow cells are for input; grey and green cells are formulas. Every calculation uses standard spreadsheet functions (SUMIFS, IF, INDEX/MATCH…) so it works the same in Google Sheets and Excel.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card kit-card">
+          <div class="kit-head">
+            <h3>SubShield Kit</h3>
+            <span class="kit-price">$9</span>
+          </div>
+          <p class="kit-lead">Find and stop the money leaking through subscriptions, memberships and free trials — 5 tabs.</p>
+          <ul class="kit-tabs">
+            <li><b>01 · Dashboard</b> — monthly &amp; annual fixed costs, savings potential, renewals due within 7 days, category totals.</li>
+            <li><b>02 · Subscription &amp; Fixed-Cost List</b> — renewal D-Day, monthly &amp; annual conversion, status dropdown (60 rows).</li>
+            <li><b>03 · Free Trial Cancel Alerts</b> — conversion D-Day, cancel URL and status for every free trial.</li>
+            <li><b>04 · Annual Spending Calendar</b> — January to December totals and the peak spending month.</li>
+            <li><b>05 · User Guide</b> — 3-step setup, calculation rules and a weekly 10-minute routine.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener">Buy SubShield Kit — $9</a>
+        </div>
+        <div class="card kit-card">
+          <div class="kit-head">
+            <h3>Cashflow &amp; Goal Shield Kit</h3>
+            <span class="kit-price">$9</span>
+          </div>
+          <p class="kit-lead">Turn your income and expenses into an emergency fund, goal savings and a rising net worth — 5 tabs.</p>
+          <ul class="kit-tabs">
+            <li><b>01 · Cashflow Defense Dashboard</b> — monthly income, expenses, surplus, savings rate, fixed-cost ratio, a 100-point Defense Score, spending Top 5 and a 12-month flow.</li>
+            <li><b>02 · Income &amp; Expense Tracker</b> — 500 rows with dropdowns (15 categories, payment method, fixed/variable) and an automatic month key.</li>
+            <li><b>03 · Emergency Fund &amp; Goal Savings</b> — 3/6/9/12-month target, progress %, D-Day, required monthly saving; plus 10 goal slots with status.</li>
+            <li><b>04 · Monthly Net Worth Summary</b> — 12-month auto totals plus emergency fund, investments and debt → net worth &amp; month-over-month change.</li>
+            <li><b>05 · User Guide</b> — 3-step setup, calculation rules and a weekly 10-minute routine.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://jisuoh.gumroad.com/l/cashflow-goal-shield-kit" target="_blank" rel="noopener">Buy Cashflow &amp; Goal Shield — $9</a>
+        </div>
+      </div>
+
+      <div class="bundle-band">
+        <div>
+          <span class="eyebrow">Best value · save $3</span>
+          <h3>All-in-One Money Shield Bundle</h3>
+          <p>Both kits — 2 Excel files, 10 tabs. $18 separately, $15 together. Works in Google Sheets &amp; Excel.</p>
+        </div>
+        <a class="btn" href="https://jisuoh.gumroad.com/l/money-shield-bundle" target="_blank" rel="noopener">Get the $15 bundle</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works · 3 steps</span>
+        <h2>Set up in 10 minutes, then 10 minutes a week.</h2>
+        <p>No setup, no integrations. Copy the sheet, enter what you spend and save, read the dashboard.</p>
+      </div>
+      <div class="grid-3" style="grid-template-columns:1fr 28px 1fr 28px 1fr">
+        <div class="card step">
+          <div class="stepnum">1</div>
+          <span class="where">Income &amp; Expense Tracker</span>
+          <h3>Enter your month</h3>
+          <p>Delete the sample rows and add your own income and expenses. Category, payment method and fixed/variable come from dropdowns.</p>
+        </div>
+        <div class="link-row" aria-hidden="true">→</div>
+        <div class="card step">
+          <div class="stepnum">2</div>
+          <span class="where">Emergency Fund &amp; Net Worth</span>
+          <h3>Set your shield</h3>
+          <p>Pick 3/6/9/12 months for your emergency fund, enter your current amount and target date, and add your month-end balances and goals.</p>
+        </div>
+        <div class="link-row" aria-hidden="true">→</div>
+        <div class="card step">
+          <div class="stepnum">3</div>
+          <span class="where">Defense Dashboard</span>
+          <h3>Check the score</h3>
+          <p>Choose a month and read your surplus, savings rate, Defense Score and the one thing to fix this week.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIT ============ -->
+  <section class="alt" id="fit">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Who it's for</span>
+        <h2>Made for people who want a clear answer<br>without another app sign-up.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card fit-card y">
+          <h3 style="margin-top:0"><span class="icon" aria-hidden="true" style="width:32px;height:32px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>A good fit if you…</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Pay for several subscriptions and want to see the real yearly total</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Want an emergency fund and savings goals with a D-Day and a monthly number</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Prefer one spreadsheet to another budgeting app</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Use Google Sheets, Excel, or both</li>
+          </ul>
+        </div>
+        <div class="card fit-card n">
+          <h3 style="margin-top:0"><span class="icon" aria-hidden="true" style="width:32px;height:32px;background:#F1F5F9;color:#64748B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Not for you if you need…</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Automatic bank or card syncing (these are manual-entry templates)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Us to cancel subscriptions for you (we only organize dates and links)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Tax filing or accounting ledgers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Investment, tax or financial advice</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Pricing · launch price</span>
+        <h2>Pick one kit,<br>or shield everything for $15.</h2>
+        <p>One-time purchase, keep using it. Instant download from Gumroad — pay in USD.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <span class="eyebrow">SubShield Kit</span>
+          <h3>Subscription &amp; Fixed-Cost Defense</h3>
+          <p class="sub">Stop the leaks — 5 tabs, 1 Excel file (.xlsx)</p>
+          <div class="p"><span class="amt">$9</span><small>one-time</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Dashboard, subscription list, trial alerts, annual calendar, user guide</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Renewal D-Day, monthly/annual conversion, savings potential</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>60 subscription rows + 6 sample free trials</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Google Sheets &amp; Excel · no macros</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener">Buy SubShield Kit — $9</a>
+        </div>
+        <div class="plan">
+          <span class="eyebrow">Cashflow &amp; Goal Shield Kit</span>
+          <h3>Cashflow, Emergency Fund &amp; Goal Savings</h3>
+          <p class="sub">Build the shield — 5 tabs, 1 Excel file (.xlsx)</p>
+          <div class="p"><span class="amt">$9</span><small>one-time</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cashflow dashboard with 100-point Defense Score &amp; spending Top 5</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Income &amp; expense tracker — 500 rows, dropdowns, auto month key</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Emergency fund &amp; goal savings with D-Day and required monthly saving</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>12-month net worth summary · Google Sheets &amp; Excel</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://jisuoh.gumroad.com/l/cashflow-goal-shield-kit" target="_blank" rel="noopener">Buy Cashflow &amp; Goal Shield — $9</a>
+        </div>
+        <div class="plan featured">
+          <span class="eyebrow">Bundle · best value</span>
+          <h3>All-in-One Money Shield Bundle <span class="badge-best">Save $3</span></h3>
+          <p class="sub">Both kits — 2 Excel files, 10 tabs</p>
+          <div class="p"><span class="was">$18</span><span class="amt">$15</span><small>one-time</small></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>SubShield Kit (.xlsx) — stop the leaks</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cashflow &amp; Goal Shield Kit (.xlsx) — build the shield</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>10 tabs, 100% fictional sample data, user guides included</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Google Sheets &amp; Excel · no macros, no sign-up</li>
+          </ul>
+          <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/money-shield-bundle" target="_blank" rel="noopener">Get the $15 bundle</a>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:20px">
+        <div class="mini-card">
+          <h4>What you receive</h4>
+          <div class="file-pill"><span class="b">Excel .xlsx</span> Instant download — open in Excel or import into Google Sheets</div>
+          <div class="file-pill"><span class="b">Links</span> Checkout &amp; download are handled securely by Gumroad</div>
+        </div>
+        <div class="mini-card">
+          <h4>Before you buy</h4>
+          <ul>
+            <li>All names, amounts and figures in the samples are fictional dummy data.</li>
+            <li>Digital download: refunds are limited once the file has been downloaded.</li>
+            <li>Personal use — please don't resell or redistribute the files.</li>
+          </ul>
+        </div>
+        <div class="mini-card" style="background:#F0FDFA;border-color:#99D6CE">
+          <h4 style="margin-bottom:4px">$15 ÷ 12 months = $1.25 a month</h4>
+          <p style="margin:0;font-size:13.5px;color:#475569">One cancelled subscription often pays for the bundle. Prices are in USD.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="alt" id="faq">
+    <div class="wrap" style="max-width:860px">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <details class="faq" open>
+        <summary>Do I need a Google account to use the templates?</summary>
+        <div class="ans">No. The included .xlsx files open directly in Excel. If you prefer Google Sheets, a free Google account is enough — import the .xlsx into Google Sheets and the dropdowns, formulas and formatting work the same way.</div>
+      </details>
+      <details class="faq">
+        <summary>Do I need to install anything or enable macros?</summary>
+        <div class="ans">No. Every template uses standard spreadsheet functions only (SUM, SUMIFS, IF, INDEX/MATCH, EDATE, TODAY…). Nothing to install, no macros, no external connections — it works as soon as you open the file, and Excel calculations work offline.</div>
+      </details>
+      <details class="faq">
+        <summary>Is my financial data sent to the seller?</summary>
+        <div class="ans">No. The files contain only blank forms and fictional sample data. Whatever amounts, dates or notes you enter stay inside your own spreadsheet (or your own copy) and are never sent to the seller or any third party.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between the two kits and the bundle?</summary>
+        <div class="ans">SubShield Kit focuses on outgoing fixed costs: subscriptions, memberships, free trials and annual renewals. Cashflow &amp; Goal Shield Kit focuses on income minus expenses, your emergency fund, goal savings and monthly net worth. The $15 bundle includes both .xlsx files (10 tabs total) — $3 less than buying them separately ($9 + $9 = $18).</div>
+      </details>
+      <details class="faq">
+        <summary>How many rows can I add?</summary>
+        <div class="ans">SubShield includes 60 subscription rows (5–64) and 26 free-trial rows with formulas and dropdowns ready. Cashflow &amp; Goal Shield includes 500 income/expense rows and 10 goal slots. To add more, copy the last row and paste it below — formulas and dropdowns extend automatically.</div>
+      </details>
+      <details class="faq">
+        <summary>How is the D-Day calculated?</summary>
+        <div class="ans">D-Day is the target or renewal date minus today's date (TODAY). The due date itself is D-0; three days left is D-3; a date in the past shows as D+n. It refreshes automatically every time you open the sheet.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the refund policy?</summary>
+        <div class="ans">Because these are digital files, refunds are limited once the file has been downloaded. Please review the contents and FAQ before buying. For any payment or download issue, reply to your Gumroad receipt email.</div>
+      </details>
+      <details class="faq">
+        <summary>Can I use it on several devices?</summary>
+        <div class="ans">Yes. Open the file or a copy in your own Google Sheets or Excel account on any device. The templates are wide tables, so a computer is recommended for editing; viewing on a phone works too.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section id="cta" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2>Plug the leaks. Build the shield.</h2>
+          <p>$15 bundle (both kits) · or $9 each · Google Sheets &amp; Excel · instant download</p>
+        </div>
+        <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/money-shield-bundle" target="_blank" rel="noopener">Get the $15 bundle</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <strong>SubShield &amp; Money Shield</strong> — subscription &amp; cashflow defense kits for Google Sheets &amp; Excel
+      <p>All names, amounts and figures on this page are fictional dummy data and this page is not affiliated with or endorsed by any company or service. These templates are calculation aids for organizing your spending and savings; they are not financial, tax or investment advice.</p>
+    </div>
+    <div style="text-align:right">
+      <div>© 2026 SubShield &amp; Money Shield</div>
+      <div style="margin-top:4px"><a href="index.html" hreflang="ko" lang="ko" style="color:#5EEAD4;font-weight:700">한국어 페이지 보기 →</a></div>
+      <div style="margin-top:4px">Questions: see the Gumroad receipt / product page</div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // ---------------------------------------------------------------------
+  // Checkout links are hard-coded per button (SubShield $9 / Cashflow $9 / Bundle $15).
+  // ---------------------------------------------------------------------
+  (function () {
+    var toast = document.getElementById("toast");
+    var timer = null;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove("show"); }, 3200);
+    }
+    window.__shieldToast = showToast;
+  })();
+</script>
+<script>
+  // ---------------------------------------------------------------------
+  // Free 10-second subscription waste calculator (USD) — runs in this browser only.
+  // ---------------------------------------------------------------------
+  (function () {
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("#calc-form input[data-cat]"));
+    if (!inputs.length) return;
+    var SAVE_RATE = 0.3;
+    var monthEl = document.getElementById("calc-month");
+    var yearEl = document.getElementById("calc-year");
+    var threeEl = document.getElementById("calc-3y");
+    var saveMonthEl = document.getElementById("calc-save-month");
+    var saveYearEl = document.getElementById("calc-save-year");
+    var resetBtn = document.getElementById("calc-reset");
+
+    function usd(n) {
+      var v = Math.round(n * 100) / 100;
+      var frac = Math.abs(v - Math.round(v)) > 0.004;
+      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: frac ? 2 : 0, maximumFractionDigits: 2 });
+    }
+    function readVal(inp) {
+      var v = parseFloat(String(inp.value).replace(/[^0-9.]/g, ""));
+      if (!isFinite(v) || v < 0) return 0;
+      return Math.min(v, 100000);
+    }
+    function syncChips(inp) {
+      var v = readVal(inp);
+      document.querySelectorAll('.calc-chip[data-target="' + inp.id + '"]').forEach(function (c) {
+        var fill = Number(c.getAttribute("data-fill"));
+        c.classList.toggle("active", v > 0 && Math.abs(fill - v) < 0.005);
+      });
+    }
+    function recalc() {
+      var total = 0;
+      inputs.forEach(function (inp) { total += readVal(inp); syncChips(inp); });
+      var year = total * 12;
+      var three = total * 36;
+      var saveM = total * SAVE_RATE;
+      monthEl.innerHTML = usd(total) + "<small>/mo</small>";
+      yearEl.innerHTML = usd(year) + "<small>/yr</small>";
+      threeEl.innerHTML = usd(three) + "<small></small>";
+      saveMonthEl.innerHTML = usd(saveM) + "<small>/mo</small>";
+      saveYearEl.textContent = "Yearly " + usd(saveM * 12) + " · 3 years " + usd(saveM * 36);
+    }
+    inputs.forEach(function (inp) {
+      inp.addEventListener("input", recalc);
+      inp.addEventListener("change", function () {
+        var v = readVal(inp);
+        if (v > 0) inp.value = String(Math.round(v * 100) / 100);
+        recalc();
+      });
+    });
+    document.querySelectorAll(".calc-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var inp = document.getElementById(chip.getAttribute("data-target"));
+        if (!inp) return;
+        var fill = Number(chip.getAttribute("data-fill"));
+        if (Math.abs(readVal(inp) - fill) < 0.005) { inp.value = ""; } else { inp.value = String(fill); }
+        recalc();
+      });
+    });
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      inputs.forEach(function (inp) { inp.value = ""; });
+      recalc();
+      inputs[0].focus();
+    });
+    recalc();
+  })();
+</script>
+</body>
+</html>
