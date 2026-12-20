@@ -667,7 +667,7 @@
       <div class="sec-head">
         <span class="eyebrow">Free tool · 10-second subscription waste calculator</span>
         <h2>What do your subscriptions<br>really cost? See in 10 seconds.</h2>
-        <p>Tap a preset price or type your own monthly amount. We'll add up your monthly, yearly and 3-year totals — plus an estimated savings figure. No sign-up, nothing leaves your browser.</p>
+        <p>Tap a preset price or type your own monthly amount. We'll add up your monthly, yearly and 3-year totals — plus an estimated savings figure. No sign-up, and the amounts you type never leave your browser.</p>
       </div>
       <div class="calc-card">
         <div class="calc-inputs" id="calc-form" role="group" aria-label="Monthly subscription prices by service (USD)">
@@ -779,6 +779,7 @@
           <h3>Stop the leak <em>automatically</em>.</h3>
           <p>Your subscriptions cost <b id="calc-bridge-month">$0</b>/mo · <b id="calc-bridge-year">$0</b>/yr. Enter them once in SubShield Kit and it tracks renewal &amp; cancel D-Day and free-trial conversion dates for you.</p>
           <p class="bridge-sub">Google Sheets · Excel · no macros · 100% fictional sample data</p>
+          <p class="bridge-sub">Want to keep an eye on it month to month? <a href="https://protech.one/?utm_source=sub-shield&amp;utm_medium=landing&amp;utm_content=after-calc&amp;utm_campaign=xlink_2701" target="_blank" rel="noopener">protech.one</a> is a separate service (mostly in Korean).</p>
         </div>
         <div class="bridge-cta">
           <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener">SubShield Kit <span>$9</span></a>
@@ -1044,6 +1045,7 @@
       <div style="margin-top:4px">Questions: see the Gumroad receipt / product page</div>
     </div>
   </div>
+  <p style="text-align:center;font-size:12px;opacity:.7;margin:8px 16px">We only count visits and button clicks, anonymously. The amounts you type are never sent.</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1135,6 +1137,50 @@
       inputs[0].focus();
     });
     recalc();
+  })();
+</script>
+<script>
+  // ---------------------------------------------------------------------
+  // 방문·클릭 수만 세는 코드. TRACK_URL이 비어 있으면 아무것도 하지 않아요.
+  // 쿠키·식별자·계산기에 입력한 금액은 보내지 않아요.
+  // ---------------------------------------------------------------------
+  var TRACK_URL = "https://sub-shield-stats.jibs.workers.dev/t";
+  (function () {
+    if (!TRACK_URL || !navigator.sendBeacon) return;
+    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+    var lang = document.documentElement.lang === "en" ? "en" : "ko";
+    var q = new URLSearchParams(location.search).get("utm_source") || "";
+    var src = /^(protech|instagram|threads|reddit)$/.test(q) ? q : "other";
+    var seen = {};
+    function send(name, extra) {
+      var d = { e: name, lang: lang, src: src };
+      for (var k in extra) d[k] = extra[k];
+      try { navigator.sendBeacon(TRACK_URL, JSON.stringify(d)); } catch (e) {}
+    }
+    function once(name) { if (!seen[name]) { seen[name] = 1; send(name); } }
+    function product(url) { var m = /gumroad\.com\/l\/([a-z0-9-]+)/.exec(url || ""); return m ? m[1] : ""; }
+
+    send("landing_view");
+    var form = document.getElementById("calc-form");
+    if (form) form.addEventListener("input", function () { once("calc_used"); });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("a, button") : null;
+      if (!t) return;
+      if (t.classList.contains("calc-chip")) return once("calc_used");
+      if (t.id === "calc-reset") return send("calc_reset");
+      var p = product(t.getAttribute("href")) || (t.hasAttribute("data-checkout") ? product(CHECKOUT_URL) : "");
+      if (!p && !t.classList.contains("btn")) return;
+      var sec = t.closest("section, header, footer");
+      var pos = sec ? (sec.id || sec.className.split(" ")[0] || sec.tagName.toLowerCase()) : "page";
+      send("cta_click", { pos: pos, product: p });
+      if (p) send("gumroad_outbound_click", { pos: pos, product: p });
+    }, true);
+    var bridge = document.getElementById("after-calc");
+    if (bridge && window.IntersectionObserver) {
+      new IntersectionObserver(function (es, ob) {
+        if (es[0].isIntersecting) { once("bridge_view"); ob.disconnect(); }
+      }, { threshold: 0.25 }).observe(bridge);
+    }
   })();
 </script>
 </body>

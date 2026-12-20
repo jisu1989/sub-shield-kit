@@ -747,6 +747,7 @@
           <h3>새는 구독, 이제 <em>자동으로</em> 찾고 막으세요.</h3>
           <p>지금 입력한 금액은 월 <b id="calc-bridge-month">0원</b> · 연 <b id="calc-bridge-year">0원</b>. SubShield Kit에 내 구독을 한 번만 적으면 갱신·해지 D-Day와 무료체험 유료전환일을 자동으로 알려줍니다.</p>
           <p class="bridge-sub">구글시트 · 엑셀 · 설치 없음 · 100% 가상 더미 데이터로 만든 오리지널 템플릿</p>
+          <p class="bridge-sub">매달 이어서 보고 싶다면, 별도 서비스 <a href="https://protech.one/?utm_source=sub-shield&amp;utm_medium=landing&amp;utm_content=after-calc&amp;utm_campaign=xlink_2701" target="_blank" rel="noopener">protech.one</a> 을 둘러보세요.</p>
         </div>
         <div class="bridge-cta">
           <a class="btn btn-primary" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener">구독방어 키트 단품 <span>$9</span></a>
@@ -1048,6 +1049,7 @@
       <div style="margin-top:6px"><a href="en.html" hreflang="en" lang="en" style="color:#5EEAD4;font-weight:700">English version (EN) →</a></div>
     </div>
   </div>
+  <p style="text-align:center;font-size:12px;opacity:.7;margin:8px 16px">방문·버튼 클릭 횟수만 익명으로 셉니다. 입력한 금액은 보내지 않습니다.</p>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1158,6 +1160,50 @@
       inputs[0].focus();
     });
     recalc();
+  })();
+</script>
+<script>
+  // ---------------------------------------------------------------------
+  // 방문·클릭 수만 세는 코드. TRACK_URL이 비어 있으면 아무것도 하지 않아요.
+  // 쿠키·식별자·계산기에 입력한 금액은 보내지 않아요.
+  // ---------------------------------------------------------------------
+  var TRACK_URL = "https://sub-shield-stats.jibs.workers.dev/t";
+  (function () {
+    if (!TRACK_URL || !navigator.sendBeacon) return;
+    if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+    var lang = document.documentElement.lang === "en" ? "en" : "ko";
+    var q = new URLSearchParams(location.search).get("utm_source") || "";
+    var src = /^(protech|instagram|threads|reddit)$/.test(q) ? q : "other";
+    var seen = {};
+    function send(name, extra) {
+      var d = { e: name, lang: lang, src: src };
+      for (var k in extra) d[k] = extra[k];
+      try { navigator.sendBeacon(TRACK_URL, JSON.stringify(d)); } catch (e) {}
+    }
+    function once(name) { if (!seen[name]) { seen[name] = 1; send(name); } }
+    function product(url) { var m = /gumroad\.com\/l\/([a-z0-9-]+)/.exec(url || ""); return m ? m[1] : ""; }
+
+    send("landing_view");
+    var form = document.getElementById("calc-form");
+    if (form) form.addEventListener("input", function () { once("calc_used"); });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("a, button") : null;
+      if (!t) return;
+      if (t.classList.contains("calc-chip")) return once("calc_used");
+      if (t.id === "calc-reset") return send("calc_reset");
+      var p = product(t.getAttribute("href")) || (t.hasAttribute("data-checkout") ? product(CHECKOUT_URL) : "");
+      if (!p && !t.classList.contains("btn")) return;
+      var sec = t.closest("section, header, footer");
+      var pos = sec ? (sec.id || sec.className.split(" ")[0] || sec.tagName.toLowerCase()) : "page";
+      send("cta_click", { pos: pos, product: p });
+      if (p) send("gumroad_outbound_click", { pos: pos, product: p });
+    }, true);
+    var bridge = document.getElementById("after-calc");
+    if (bridge && window.IntersectionObserver) {
+      new IntersectionObserver(function (es, ob) {
+        if (es[0].isIntersecting) { once("bridge_view"); ob.disconnect(); }
+      }, { threshold: 0.25 }).observe(bridge);
+    }
   })();
 </script>
 </body>
