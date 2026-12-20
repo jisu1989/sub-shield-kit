@@ -1057,7 +1057,7 @@
 <script>
   // ---------------------------------------------------------------------
   // CHECKOUT_URL: 검로드(Gumroad) 등 판매 상품 링크를 아래 문자열에 넣으면
-  // 모든 구매 버튼이 그 링크로 바로 연결됩니다. (빈 값이면 준비 중 안내)
+  // 모든 구매 버튼이 그 링크로 바로 연결됩니다. (빈 값이면 오류 안내)
   // ---------------------------------------------------------------------
   var CHECKOUT_URL = "https://jisuoh.gumroad.com/l/sub-shield-kit";
 
@@ -1082,10 +1082,10 @@
       } else {
         el.addEventListener("click", function (ev) {
           ev.preventDefault();
-          showToast("결제 링크를 준비 중입니다. 곧 열립니다.");
+          showToast("결제 페이지를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.");
           if (note) {
             note.classList.add("show");
-            note.textContent = "결제 링크를 준비 중입니다. 곧 이 버튼으로 바로 구매할 수 있어요.";
+            note.textContent = "결제 페이지를 열지 못했어요. 잠시 뒤 다시 눌러 주세요.";
           }
           var target = document.getElementById("pricing");
           if (target && el.tagName === "A") target.scrollIntoView({ behavior: "smooth" });
