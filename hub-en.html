@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ProTech Link Hub (EN) — Free Money Tools &amp; 2027 Money-Defense Kits | @protech.one</title>
+<meta name="description" content="Free subscription &amp; compound cost calculators, an invoice generator, and the 2027 money-defense spreadsheet kits for Google Sheets &amp; Excel — 5 single kits, 3 bundles, and ProTech Dash in one place. @protech.one official link hub (English).">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ProTech">
+<meta name="theme-color" content="#070F1C">
+<link rel="canonical" href="https://jisu1989.github.io/sub-shield-kit/hub-en.html">
+<link rel="alternate" hreflang="en" href="https://jisu1989.github.io/sub-shield-kit/hub-en.html">
+<link rel="alternate" hreflang="ko" href="https://jisu1989.github.io/sub-shield-kit/hub.html">
+<link rel="alternate" hreflang="x-default" href="https://jisu1989.github.io/sub-shield-kit/hub-en.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProTech · @protech.one">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ProTech Link Hub (EN) — Free Money Tools &amp; 2027 Money-Defense Kits">
+<meta property="og:description" content="Free calculators, 5 single kits, 3 bundles and ProTech Dash — all the money-defense tools in one place.">
+<meta property="og:url" content="https://jisu1989.github.io/sub-shield-kit/hub-en.html">
+<meta property="og:image" content="https://jisu1989.github.io/sub-shield-kit/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ProTech Link Hub (EN) — Free Money Tools &amp; 2027 Money-Defense Kits">
+<meta name="twitter:description" content="Free calculators, 5 single kits, 3 bundles and ProTech Dash — all the money-defense tools in one place.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070F1C'/%3E%3Cpath d='M32 12l16 6v12c0 10-6.8 17.6-16 22-9.2-4.4-16-12-16-22V18l16-6z' fill='none' stroke='%23E9B44C' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%23E9B44C' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070F1C;
+    --bg-mid:#0C1A2E;
+    --ink:#F5F8FC;
+    --muted:#93A6BF;
+    --dim:#7C8FA8;
+    --line:rgba(255,255,255,.10);
+    --line-strong:rgba(255,255,255,.22);
+    --card:rgba(255,255,255,.05);
+    --gold:#E9B44C;
+    --gold-soft:#F2CB7C;
+    --blue:#5E9BFF;
+    --blue-soft:#9CC2FF;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
+    background:
+      radial-gradient(720px 520px at 100% -6%, rgba(233,180,76,.14), transparent 62%),
+      radial-gradient(720px 620px at -12% 104%, rgba(68,120,212,.20), transparent 64%),
+      linear-gradient(165deg,#070F1C 0%,#0C1A2E 50%,#081220 100%);
+    background-repeat:no-repeat;
+    background-size:100% 100%;
+  }
+  a{color:inherit}
+  .wrap{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding:20px 18px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- language switch ---------- */
+  .langbar{display:flex;justify-content:flex-end;margin:0 0 14px}
+  .lang{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+    color:var(--gold-soft);text-decoration:none;
+    border:1px solid rgba(233,180,76,.4);background:rgba(233,180,76,.08);
+    padding:6px 11px;border-radius:999px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .lang:hover{background:rgba(233,180,76,.16);border-color:rgba(233,180,76,.6)}
+  .lang:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ---------- top ---------- */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{
+    flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    color:var(--gold);
+    background:linear-gradient(145deg,rgba(233,180,76,.24),rgba(233,180,76,.05));
+    border:1px solid rgba(233,180,76,.45);
+  }
+  .mark svg{width:20px;height:20px}
+  .brand b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .brand small{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+  .top .pill{
+    flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap;
+    color:var(--gold-soft);border:1px solid rgba(233,180,76,.4);
+    background:rgba(233,180,76,.08);padding:6px 10px;border-radius:999px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:0 2px 4px}
+  .hero .eyebrow{margin:0 0 10px;font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--gold)}
+  .hero h1{margin:0 0 12px;font-size:29px;line-height:1.22;font-weight:800;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin:0;font-size:14px;line-height:1.62;color:#B9C7DB}
+
+  /* ---------- section ---------- */
+  .group{margin-top:28px}
+  .sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+  .sec h2{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:800;letter-spacing:.06em;color:#DCE7F5;text-transform:uppercase}
+  .sec h2 .bar{width:4px;height:14px;border-radius:2px;background:var(--blue);flex:none}
+  .sec h2 .bar.gold{background:var(--gold)}
+  .sec .note{
+    flex:none;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+    color:var(--gold-soft);background:rgba(233,180,76,.10);
+    border:1px solid rgba(233,180,76,.30);padding:4px 9px;border-radius:999px;
+  }
+  .sec .note.blue{color:var(--blue-soft);background:rgba(94,155,255,.10);border-color:rgba(94,155,255,.32)}
+
+  .list{display:flex;flex-direction:column;gap:10px}
+
+  /* ---------- card ---------- */
+  .card{
+    display:flex;align-items:center;gap:12px;
+    min-height:68px;padding:13px 13px 13px 14px;
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--line);
+    text-decoration:none;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, background .12s ease, border-color .12s ease;
+  }
+  .card:hover{background:rgba(255,255,255,.075);border-color:var(--line-strong)}
+  .card:active{transform:scale(.99)}
+  .card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .card.free{
+    border-color:rgba(94,155,255,.34);
+    background:linear-gradient(135deg,rgba(94,155,255,.14),rgba(255,255,255,.035) 62%);
+  }
+  .card.free:hover{border-color:rgba(94,155,255,.55)}
+  .card.bundle{
+    border-color:rgba(233,180,76,.34);
+    background:linear-gradient(135deg,rgba(233,180,76,.13),rgba(255,255,255,.035) 62%);
+  }
+  .card.bundle:hover{border-color:rgba(233,180,76,.55)}
+
+  .ico{
+    flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    color:#8FB8FF;background:rgba(94,155,255,.13);border:1px solid rgba(94,155,255,.28);
+  }
+  .ico svg{width:20px;height:20px}
+  .card.gold-ico .ico{color:var(--gold-soft);background:rgba(233,180,76,.14);border-color:rgba(233,180,76,.34)}
+  .card.neutral .ico{color:#B7C6DA;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+
+  .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .t{
+    display:block;font-size:15px;font-weight:700;line-height:1.32;letter-spacing:-.01em;
+    overflow-wrap:anywhere;
+  }
+  .badge{
+    display:inline-block;vertical-align:1px;margin-left:6px;
+    font-size:10px;font-weight:800;letter-spacing:.08em;color:#1B1300;
+    background:linear-gradient(135deg,#F5CC72,#E9B44C);padding:2px 6px;border-radius:6px;
+  }
+  .badge.kr{
+    color:#0A1A33;
+    background:linear-gradient(135deg,#C7DBFF,#8FB8FF);
+  }
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .d{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;min-width:0}
+  .pr{flex:none;font-size:13.5px;font-weight:800;color:var(--gold);white-space:nowrap}
+  .pr s{color:var(--dim);font-weight:600;margin-right:3px}
+  .pr .to{color:var(--dim);font-weight:600;margin:0 2px}
+  .pr.free{color:var(--blue-soft)}
+  .pr.plain{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.02em}
+  .chev{flex:none;color:var(--dim);font-size:20px;line-height:1;font-weight:600}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:34px;padding:0 2px;text-align:center}
+  footer .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);margin-bottom:16px}
+  footer p{margin:0;font-size:12px;color:var(--muted);letter-spacing:.01em}
+  footer .fine{margin-top:5px;font-size:11px;color:var(--dim);line-height:1.55}
+  footer .flink{margin-top:12px}
+  footer .flink a{
+    color:var(--gold-soft);text-decoration:none;
+    border-bottom:1px solid rgba(233,180,76,.35);padding-bottom:1px;
+  }
+  footer .flink a:hover{border-bottom-color:var(--gold-soft)}
+  footer .flink a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  @media (min-width:520px){
+    .wrap{padding-top:40px}
+    .hero h1{font-size:32px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <nav class="langbar" aria-label="Language">
+    <a class="lang" href="hub.html" hreflang="ko" lang="ko">한국어 → hub.html</a>
+  </nav>
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 2.7V11c0 4.5-3 7.9-7 9.8-4-1.9-7-5.3-7-9.8V5.7L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.7"/></svg>
+      </span>
+      <span>
+        <b>ProTech</b>
+        <small>@protech.one</small>
+      </span>
+    </div>
+    <span class="pill">LINK HUB · EN</span>
+  </header>
+
+  <section class="hero" aria-label="Intro">
+    <p class="eyebrow">PROTECH LINK HUB</p>
+    <h1>Plug the leaks.<br><em>Shield the rest.</em></h1>
+    <p>From free calculators to the 2027 money-defense spreadsheets and ProTech Dash. No sign-up — start right away.</p>
+  </section>
+
+  <section class="group" aria-labelledby="sec-free">
+    <div class="sec">
+      <h2 id="sec-free"><span class="bar" aria-hidden="true"></span>Free Web Tools</h2>
+      <span class="note blue">Free · no sign-up</span>
+    </div>
+    <div class="list">
+      <a class="card free" href="https://jisu1989.github.io/sub-compound-calc/">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.8v10.4"/><path d="M15 9.2c-.7-.9-1.7-1.4-3-1.4-1.7 0-2.9.9-2.9 2.2 0 1.3 1 1.9 2.9 2.3 1.9.4 2.9 1 2.9 2.3 0 1.3-1.2 2.2-2.9 2.2-1.3 0-2.4-.5-3.1-1.5"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">Subscription Waste &amp; Compound Cost Calculator</span>
+          <span class="meta">
+            <span class="d">What your subscriptions could become if invested — 1, 5, 10 &amp; 20-year compound opportunity cost.</span>
+            <span class="pr free">FREE</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card free" href="https://jisu1989.github.io/sub-shield-kit/en.html">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">SubShield &amp; Money Shield — English Guide</span>
+          <span class="meta">
+            <span class="d">Free subscription cost calculator, plus what's inside the kits, pricing, FAQ and sample screens.</span>
+            <span class="pr free">FREE</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card free" href="https://jisu1989.github.io/invoice-vat-calc/">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 15.5h7M8.5 19h4"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">Invoice Generator · VAT &amp; 3.3% Withholding Calculator<span class="badge kr">KR</span></span>
+          <span class="meta">
+            <span class="d">Korean-language tool (KRW): build invoices and reverse-calc 10% VAT and 3.3% withholding.</span>
+            <span class="pr free">FREE</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="sec-bundle">
+    <div class="sec">
+      <h2 id="sec-bundle"><span class="bar gold" aria-hidden="true"></span>Recommended Bundles</h2>
+      <span class="note">On sale</span>
+    </div>
+    <div class="list">
+      <a class="card bundle gold-ico" href="https://jisuoh.gumroad.com/l/2027-reset-full-bundle">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18"/><path d="M12 8v12"/><path d="M12 8c-1.6-2.8-3.2-4-4.8-4a2.2 2.2 0 0 0 0 4.4H12zm0 0c1.6-2.8 3.2-4 4.8-4a2.2 2.2 0 0 1 0 4.4H12z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">2027 Reset Full Bundle<span class="badge">BEST</span></span>
+          <span class="meta">
+            <span class="d">3 kits in one: SubShield + Cashflow &amp; Goal Shield + 2027 New Year Reset Kit · 16 tabs</span>
+            <span class="pr"><s>$27</s><span class="to">→</span>$19</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card bundle gold-ico" href="https://jisuoh.gumroad.com/l/money-shield-bundle">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5-8 3.5-8-3.5L12 3z"/><path d="M4 10.5V16l8 3.5 8-3.5v-5.5"/><path d="M4 13.5L12 17l8-3.5"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">All-in-One Money Shield Bundle</span>
+          <span class="meta">
+            <span class="d">SubShield + Cashflow &amp; Goal Shield · 2 kits, 10 tabs</span>
+            <span class="pr"><s>$18</s><span class="to">→</span>$15</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card bundle gold-ico" href="https://jisuoh.gumroad.com/l/solo-ops-bundle">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 12h18"/><path d="M10.5 12v2h3v-2"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">2027 Solo Seller &amp; Freelancer Ops Bundle</span>
+          <span class="meta">
+            <span class="d">Freelancer Invoice Kit + Creator ROAS Tracker · 12 sheets</span>
+            <span class="pr"><s>$18</s><span class="to">→</span>$15</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="sec-kit">
+    <div class="sec">
+      <h2 id="sec-kit"><span class="bar gold" aria-hidden="true"></span>Single Kits</h2>
+      <span class="note">$9 each</span>
+    </div>
+    <div class="list">
+      <a class="card gold-ico" href="https://jisuoh.gumroad.com/l/new-year-reset-kit">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="M12 13l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3L12 13z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">2027 New Year Reset Kit</span>
+          <span class="meta">
+            <span class="d">Goals, habits, budget &amp; 63 verified daily quotes · 6 tabs</span>
+            <span class="pr">$9</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card gold-ico" href="https://jisuoh.gumroad.com/l/freelancer-invoice-cashflow-kit">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v4h4"/><path d="M8 11h6M8 14.5h6M8 18h3.5"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">2027 Freelancer Invoice &amp; Client Cashflow Kit</span>
+          <span class="meta">
+            <span class="d">Invoice tracker, client CRM, VAT &amp; 3.3% withholding, tax bucket, expense log · 6 sheets</span>
+            <span class="pr">$9</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card gold-ico" href="https://jisuoh.gumroad.com/l/creator-roas-tracker">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H4a1 1 0 0 0-1 1z"/><path d="M15 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">2027 Creator &amp; Solo Seller Revenue · ROAS Tracker</span>
+          <span class="meta">
+            <span class="d">Channel revenue, platform fees, ad spend, CTR/CPC/CPA/ROAS, break-even &amp; 12-month P&amp;L · 6 sheets</span>
+            <span class="pr">$9</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card gold-ico" href="https://jisuoh.gumroad.com/l/sub-shield-kit">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.7V11c0 4.5-3 7.9-7 9.8-4-1.9-7-5.3-7-9.8V5.7L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.7"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">SubShield Kit — Subscription &amp; Fixed-Cost Defense</span>
+          <span class="meta">
+            <span class="d">Renewal &amp; cancel D-Day, free-trial tracker, annual calendar, savings potential · 5 tabs</span>
+            <span class="pr">$9</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card gold-ico" href="https://jisuoh.gumroad.com/l/cashflow-goal-shield-kit">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7.5 15l3.5-4 3 2.5 5-6"/><path d="M16.5 7.5H19V10"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">Cashflow &amp; Goal Shield Kit</span>
+          <span class="meta">
+            <span class="d">Cashflow, emergency fund &amp; goal savings with D-Day and 12-month net worth · 5 tabs</span>
+            <span class="pr">$9</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="group" aria-labelledby="sec-more">
+    <div class="sec">
+      <h2 id="sec-more"><span class="bar" aria-hidden="true"></span>ProTech &amp; More</h2>
+      <span class="note blue">Quick links</span>
+    </div>
+    <div class="list">
+      <a class="card neutral" href="https://protech.one/">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">ProTech Dash</span>
+          <span class="meta">
+            <span class="d">Self-management and business dashboard — protech.one</span>
+            <span class="pr plain">protech.one</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card neutral" href="hub.html" hreflang="ko" lang="ko">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+        </span>
+        <span class="txt">
+          <span class="t">Korean Link Hub</span>
+          <span class="meta">
+            <span class="d">The same link hub in Korean</span>
+            <span class="pr plain">KO</span>
+          </span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="rule" aria-hidden="true"></div>
+    <p>© 2026 ProTech · @protech.one</p>
+    <p class="fine">All spreadsheets are original templates built with 100% fictional sample data. They are calculation aids for organizing your own spending and savings — not financial, tax or investment advice.</p>
+    <p class="fine">Prices in USD · instant download via Gumroad · pay once, keep it.</p>
+    <p class="fine flink"><a href="hub.html" hreflang="ko" lang="ko">한국어 → hub.html</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
