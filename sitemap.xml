@@ -19,4 +19,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://jisu1989.github.io/sub-shield-kit/en.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jisu1989.github.io/sub-shield-kit/"/>
   </url>
+  <url>
+    <loc>https://jisu1989.github.io/sub-shield-kit/hub.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
