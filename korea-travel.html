@@ -195,6 +195,33 @@
   .notice p{margin:0}
   .notice strong{color:#fff;font-weight:800}
 
+  /* ---------- Korea Pocket (free live web app) ---------- */
+  .btn.blue{background:linear-gradient(135deg,#8FB8FF,#5E9BFF);color:#08121F;border:1px solid rgba(255,255,255,.12)}
+  .btn.blue:hover{background:linear-gradient(135deg,#A6C8FF,#74ABFF)}
+  #korea-pocket{padding-top:8px}
+  .pocket{
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:22px;align-items:center;
+    padding:26px 24px;border-radius:20px;
+    border:1px solid rgba(94,155,255,.36);
+    background:linear-gradient(150deg,rgba(94,155,255,.16),rgba(255,255,255,.035) 60%);
+  }
+  .pocket .kicker{color:var(--blue-soft)}
+  .pocket h2{margin:0 0 10px;font-size:clamp(22px,3vw,32px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  .pocket h2 em{font-style:normal;color:var(--blue-soft)}
+  .pocket .pocket-desc{margin:0 0 14px;font-size:14px;line-height:1.62;color:#C2D0E3}
+  .pocket .pocket-feats{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+  .pocket .pocket-feats li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.5;color:#D8E3F1;min-width:0}
+  .pocket .pocket-feats li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+  .pocket .pocket-feats li b{color:#fff;font-weight:800}
+  .pocket .cta-row{margin:0}
+  .pocket .pocket-note{margin:14px 0 0;font-size:11.5px;line-height:1.55;color:var(--dim)}
+  .pocket .pocket-note a{color:var(--blue-soft);font-weight:700;text-decoration:none}
+  .pocket .pocket-note a:hover{text-decoration:underline}
+  .pocket-cards{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .pcard{padding:14px 16px;border-radius:14px;background:rgba(7,15,28,.55);border:1px solid var(--line-strong);min-width:0}
+  .pcard .ko{display:block;font-size:16px;font-weight:800;color:#fff;line-height:1.35}
+  .pcard .en{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
   /* ---------- FAQ ---------- */
   .faq{display:flex;flex-direction:column;gap:10px;max-width:860px}
   .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px}
@@ -244,6 +271,7 @@
     .tips{grid-template-columns:1fr}
     .kits{grid-template-columns:1fr}
     .cta-box{grid-template-columns:1fr;padding:22px 18px}
+    .pocket{grid-template-columns:1fr;padding:22px 18px}
   }
   @media (max-width:560px){
     .wrap{padding:0 16px}
@@ -254,6 +282,7 @@
     .nav a{padding:6px 8px;font-size:12px}
     .cta-row .btn{flex:1 1 100%}
     .emergency .num{min-width:60px;font-size:17px}
+    .pocket .pocket-feats{grid-template-columns:1fr}
   }
 </style>
 <script type="application/ld+json">
@@ -277,10 +306,13 @@
       "isPartOf": {"@id": "https://jisu1989.github.io/sub-shield-kit/#website"},
       "primaryImageOfPage": {"@type": "ImageObject", "url": "https://jisu1989.github.io/sub-shield-kit/og-image-korea-travel.png", "width": 1200, "height": 630},
       "datePublished": "2026-12-23",
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-24",
       "breadcrumb": {"@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#breadcrumb"},
       "mainEntity": {"@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#kits"},
-      "hasPart": {"@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#faq"}
+      "hasPart": [
+        {"@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#faq"},
+        {"@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#korea-pocket"}
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -362,6 +394,23 @@
       }
     },
     {
+      "@type": "WebApplication",
+      "@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#korea-pocket",
+      "name": "Korea Pocket",
+      "url": "https://protech.one/korea/",
+      "description": "Free Korea travel web app: full-screen show-to-staff Korean cards for taxi, allergy and restroom, 42 spoken phrases, a 63-dish menu decoder, a won converter and a first-24-hours checklist. No ads, no sign-up, no Korean phone number needed.",
+      "applicationCategory": "TravelApplication",
+      "operatingSystem": "Mobile web browser",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://jisu1989.github.io/sub-shield-kit/korea-travel.html#faq",
       "mainEntity": [
@@ -423,12 +472,41 @@
       <div class="cta-row">
         <a class="btn primary" href="#kits">See the 3 kits</a>
         <a class="btn ghost" href="#free-tips">Free quick tips</a>
+        <a class="btn blue" href="https://protech.one/korea/" target="_blank" rel="noopener">Korea Pocket — Free Web App →</a>
       </div>
       <ul class="trust">
         <li>Pay what you want from $4</li>
         <li>US Letter + A4</li>
         <li>Digital download — nothing is shipped</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="korea-pocket" aria-labelledby="pocket-h">
+    <div class="wrap">
+      <div class="pocket">
+        <div>
+          <p class="kicker">Free live web app · No sign-up</p>
+          <h2 id="pocket-h">Korea Pocket — a <em>free</em> Korea travel helper for your phone</h2>
+          <p class="pocket-desc">Open it in your phone browser before you land. Show full-screen Korean cards to staff, play 42 spoken phrases, decode 63 menu dishes, convert won and tick off a first-24-hours checklist.</p>
+          <ul class="pocket-feats">
+            <li><b>Show-to-staff cards</b> — taxi, allergy &amp; restroom sentences in full-screen Korean</li>
+            <li><b>42 phrases</b> with audio and easy romanization</li>
+            <li><b>Menu decoder, money converter</b> &amp; first-24-hours checklist</li>
+            <li><b>Free</b> · no ads · no payment · no sign-up · no Korean phone number</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn blue" href="https://protech.one/korea/" target="_blank" rel="noopener">Open Korea Pocket — Free →</a>
+            <a class="btn ghost" href="https://protech.one/korea/taxi.html" target="_blank" rel="noopener">Taxi card guide →</a>
+          </div>
+          <p class="pocket-note">Runs in your phone browser — nothing to install. The iOS app is in TestFlight (pre-review, release date to be announced) and is not on the App Store yet. <a href="https://protech.one/korea/privacy" target="_blank" rel="noopener">Privacy</a></p>
+        </div>
+        <div class="pocket-cards" aria-hidden="true">
+          <div class="pcard"><span class="ko" lang="ko">여기서 세워 주세요.</span><span class="en">Please stop here. — taxi card</span></div>
+          <div class="pcard"><span class="ko" lang="ko">저는 음식 알레르기가 있어요.</span><span class="en">I have a food allergy. — allergy card</span></div>
+          <div class="pcard"><span class="ko" lang="ko">화장실 어디예요?</span><span class="en">Where is the restroom? — phrase card</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
